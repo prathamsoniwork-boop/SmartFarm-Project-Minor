@@ -1,1 +1,0 @@
-# SmartFarm-Project-Minor
