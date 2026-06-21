@@ -1,0 +1,2156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartFarm Dashboard</title>
+    <link rel="stylesheet" href="dashboard.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@3.18.0/dist/tf.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/mobilenet@2.1.0"></script>
+    <script src="disease-detection.js"></script>
+</head>
+<body>
+    <div class="dashboard-container">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <i class="fas fa-leaf"></i>
+                <div class="sidebar-title">
+                    <h4>SmartFarm</h4>
+                    <span>Agri Advisory</span>
+                </div>
+            </div>
+            <div class="sidebar-user">
+                <div class="avatar">PS</div>
+                <div class="user-details">
+                    <div class="user-name">Farmer</div>
+                    <div class="user-location">Your Location</div>
+                </div>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="#" class="nav-item active" data-page="home"><i class="fas fa-tachometer-alt"></i><span>Dashboard</span></a>
+                <a href="#" class="nav-item" data-page="profile"><i class="fas fa-user"></i><span>Your Profile</span></a>
+                <a href="#" class="nav-item" data-page="weather"><i class="fas fa-cloud-sun"></i><span>Weather</span></a>
+                <a href="#" class="nav-item" data-page="chat"><i class="fas fa-comments"></i><span>Chat Support</span></a>
+                <a href="#" class="nav-item" data-page="voice"><i class="fas fa-phone-alt"></i><span>Voice Consultation</span></a>
+                <a href="#" class="nav-item" data-page="market"><i class="fas fa-store"></i><span>Nearby Market</span></a>
+                <a href="#" class="nav-item" data-page="disease"><i class="fas fa-leaf"></i><span>Detect Disease</span></a>
+                <a href="#" class="nav-item" data-page="calculator"><i class="fas fa-calculator"></i><span>Fertilizer Calculator</span></a>
+                <a href="#" class="nav-item" data-page="guides"><i class="fas fa-book-open"></i><span>Crop Guides</span></a>
+                <a href="#" class="nav-item" data-page="alerts"><i class="fas fa-bell"></i><span>Alerts</span></a>
+                <a href="#" class="nav-item" data-page="community"><i class="fas fa-users"></i><span>Community</span></a>
+                <a href="#" class="nav-item" data-page="schemes"><i class="fas fa-landmark"></i><span>Government Schemes</span></a>
+                <a href="#" class="nav-item" data-page="help"><i class="fas fa-question-circle"></i><span>Help</span></a>
+            </nav>
+            <div class="sidebar-footer">
+                <a href="index.html" class="nav-item logout"><i class="fas fa-sign-out-alt"></i><span>Logout</span></a>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <section id="home" class="page-content active">
+                <div class="welcome-header">
+                    <div>
+                        <h1>Welcome, <span class="user-name">Farmer</span>!</h1>
+                        <p class="location-date"><span class="user-location">Your Location</span> . <span class="current-date">Tuesday, October 28, 2025</span></p>
+                    </div>
+                    <div class="header-weather">
+                        <div class="temp">--°C</div>
+                        <div class="condition">--</div>
+                        <div class="location">Loading...</div>
+                    </div>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card"><i class="fas fa-chart-area icon-green"></i><div><div class="stat-value">- acres</div><div class="stat-label">Total Land</div></div></div>
+                    <div class="stat-card"><i class="fas fa-leaf icon-brown"></i><div><div class="stat-value">-</div><div class="stat-label">Crops</div></div></div>
+                    <div class="stat-card"><i class="fas fa-thermometer-half icon-orange"></i><div><div class="stat-value">-°C</div><div class="stat-label">Temperature</div></div></div>
+                    <div class="stat-card"><i class="fas fa-cloud-showers-heavy icon-blue"></i><div><div class="stat-value">-%</div><div class="stat-label">Rain Probability</div></div></div>
+                </div>
+
+                <div class="main-grid">
+                    <div class="card">
+                        <div class="card-header"><h4><i class="fas fa-cloud-sun"></i> Current Weather</h4><a href="#" class="details-link">Details <i class="fas fa-chevron-right"></i></a></div>
+                        <div class="card-content">
+                            <div class="weather-details">
+                                 <div class="weather-item"><div class="value">28°C</div><div class="label">Feels like 31°C</div></div>
+                                 <div class="weather-item"><div class="value">72%</div><div class="label">Humidity</div></div>
+                                 <div class="weather-item"><div class="value">12</div><div class="label">Wind km/h</div></div>
+                                 <div class="weather-item"><div class="value">20%</div><div class="label">Rain Prob</div></div>
+                            </div>
+                            <div class="forecast">
+                                <h4>3-Day Forecast</h4>
+                                <div class="forecast-item"><span>Wed, Oct 29</span><span>Rain</span><span>27° / 21°</span></div>
+                                <div class="forecast-item"><span>Thu, Oct 30</span><span>Cloudy</span><span>27° / 21°</span></div>
+                                <div class="forecast-item"><span>Fri, Oct 31</span><span>Sunny</span><span>27° / 21°</span></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header"><h4><i class="fas fa-robot"></i> AI Recommendation</h4><span>Weather-linked Fertilizer Advice</span></div>
+                        <div class="card-content">
+                            <div class="ai-recommendation">
+                                <i class="fas fa-check-circle icon-green"></i>
+                                <div>
+                                    <h5 class="ai-title">Optimal Weather</h5>
+                                    <p class="ai-message">Weather is favorable. Apply nitrogen and phosphorus. DAP 50 kg/hectare recommended.</p>
+                                </div>
+                            </div>
+                            <div class="confidence-bar">
+                                <label>Confidence</label>
+                                <div class="progress-bg"><div class="progress-fill" style="width: 91%;"></div></div>
+                                <span>91%</span>
+                            </div>
+                            <a href="#" class="btn btn-primary">Fertilizer Calculator <i class="fas fa-chevron-right"></i></a>
+                            <div class="your-crops">
+                                <h5>Your Crops</h5>
+                                <div class="crop-tags"><span>wheat</span><span>rice</span><span>tomato</span><span>chickpea</span></div>
+                            </div>
+                             <a href="#" class="details-link view-guides">View Crop Guides <i class="fas fa-chevron-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+    
+            <section id="profile" class="page-content" style="display: none;">
+                <div class="page-title-header">
+                    <h1>Your Profile</h1>
+                    <p>View and update your information</p>
+                </div>
+
+                <div class="profile-header-card">
+                    <div class="profile-avatar">F</div>
+                    <div class="profile-header-info">
+                        <h2>Loading...</h2>
+                        <p>Farmer ID: Loading...</p>
+                    </div>
+                    <button class="btn btn-edit"><i class="fas fa-edit"></i> Edit</button>
+                </div>
+
+                <div class="card profile-details-card">
+                    <div class="profile-section">
+                        <h4><i class="fas fa-user-circle"></i> Basic Information</h4>
+                        <div class="info-grid">
+                            <div><label>Full Name</label><p>Loading...</p></div>
+                            <div><label>Mobile Number</label><p>Loading...</p></div>
+                            <div><label>Village</label><p>Loading...</p></div>
+                            <div><label>District</label><p>Loading...</p></div>
+                            <div><label>Land Area</label><p>20 acres</p></div>
+                            <div><label>Language</label><p>English</p></div>
+                        </div>
+                    </div>
+
+                    <div class="profile-section">
+                        <h4><i class="fas fa-leaf"></i> Primary Crops</h4>
+                        <div class="crop-tags">
+                            <span>wheat</span>
+                            <span>rice</span>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <section id="weather" class="page-content" style="display: none;">
+        <div class="page-title-header">
+            <h1>Weather Forecast</h1>
+            <p class="weather-location">Loading location...</p>
+        </div>
+        <button class="btn btn-refresh"><i class="fas fa-sync-alt"></i> Refresh</button>
+
+        <div class="weather-current-card">
+            <div class="current-main">
+                <i class="fas fa-sun"></i>
+                <div class="temp">31°</div>
+                <div class="condition">Cloudy</div>
+                <div class="feels-like">Feels like 28°C</div>
+                <div class="date-time">Tuesday, October 28, 2025</div>
+            </div>
+            <div class="current-details">
+                <div class="detail-item">
+                    <i class="fas fa-tint"></i>
+                    <div>Humidity</div>
+                    <div>86%</div>
+                </div>
+                <div class="detail-item">
+                    <i class="fas fa-wind"></i>
+                    <div>Wind</div>
+                    <div>13 km/h</div>
+                </div>
+                <div class="detail-item">
+                    <i class="fas fa-cloud-rain"></i>
+                    <div>Rain</div>
+                    <div>20%</div>
+                </div>
+                <div class="detail-item">
+                    <i class="fas fa-eye"></i>
+                    <div>Visibility</div>
+                    <div>8.6 km</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card weather-forecast-card">
+            <h4><i class="fas fa-calendar-alt"></i> 7-Day Forecast</h4>
+            <div class="seven-day-grid">
+                <div class="day-card active">
+                    <div class="day-name">Wed</div>
+                    <i class="fas fa-sun"></i>
+                    <div class="day-temps">
+                        <span class="high">27°</span>
+                        <span class="low">21°</span>
+                    </div>
+                </div>
+                <div class="day-card">
+                    <div class="day-name">Thu</div>
+                    <i class="fas fa-cloud-sun"></i>
+                    <div class="day-temps">
+                        <span class="high">27°</span>
+                        <span class="low">21°</span>
+                    </div>
+                </div>
+                <div class="day-card">
+                    <div class="day-name">Fri</div>
+                    <i class="fas fa-cloud"></i>
+                    <div class="day-temps">
+                        <span class="high">27°</span>
+                        <span class="low">21°</span>
+                    </div>
+                </div>
+                <div class="day-card">
+                    <div class="day-name">Sat</div>
+                    <i class="fas fa-cloud-showers-heavy"></i>
+                    <div class="day-temps">
+                        <span class="high">28°</span>
+                        <span class="low">21°</span>
+                    </div>
+                </div>
+                <div class="day-card">
+                    <div class="day-name">Sun</div>
+                    <i class="fas fa-cloud-sun"></i>
+                    <div class="day-temps">
+                        <span class="high">28°</span>
+                        <span class="low">20°</span>
+                    </div>
+                </div>
+                <div class="day-card">
+                    <div class="day-name">Mon</div>
+                    <i class="fas fa-cloud"></i>
+                    <div class="day-temps">
+                        <span class="high">28°</span>
+                        <span class="low">19°</span>
+                    </div>
+                </div>
+                <div class="day-card">
+                    <div class="day-name">Tue</div>
+                    <i class="fas fa-cloud-showers-heavy"></i>
+                    <div class="day-temps">
+                        <span class="high">29°</span>
+                        <span class="low">19°</span>
+                    </div>
+                </div>
+            </div>
+            <div class="today-summary">
+                <div class="summary-item">
+                    <label>Tuesday, October 28</label>
+                    <p>Condition</p>
+                    <span>Cloudy</span>
+                </div>
+                <div class="summary-item">
+                    <label></label>
+                    <p>High/Low</p>
+                    <span>28° / 21°</span>
+                </div>
+                <div class="summary-item">
+                    <label></label>
+                    <p>Rain Chance</p>
+                    <span>20%</span>
+                </div>
+                <div class="summary-item">
+                    <label></label>
+                    <p>Humidity</p>
+                    <span>86%</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="card weather-hourly-card">
+            <h4><i class="fas fa-clock"></i> Hourly Forecast Today</h4>
+            <div class="hourly-grid">
+                <div class="hour-card">
+                    <div class="time">03:45 PM</div>
+                    <i class="fas fa-sun"></i>
+                    <div class="temp">28°</div>
+                    <div class="chance">10%</div>
+                </div>
+                <div class="hour-card">
+                    <div class="time">04:45 PM</div>
+                    <i class="fas fa-cloud-sun"></i>
+                    <div class="temp">31°</div>
+                    <div class="chance">20%</div>
+                </div>
+                <div class="hour-card">
+                    <div class="time">05:45 PM</div>
+                    <i class="fas fa-cloud"></i>
+                    <div class="temp">28°</div>
+                    <div class="chance">30%</div>
+                </div>
+                 <div class="hour-card">
+                    <div class="time">06:45 PM</div>
+                    <i class="fas fa-cloud-showers-heavy"></i>
+                    <div class="temp">27°</div>
+                    <div class="chance">50%</div>
+                </div>
+                 <div class="hour-card">
+                    <div class="time">07:45 PM</div>
+                    <i class="fas fa-cloud"></i>
+                    <div class="temp">30°</div>
+                    <div class="chance">30%</div>
+                </div>
+                 <div class="hour-card">
+                    <div class="time">08:45 PM</div>
+                    <i class="fas fa-cloud-sun"></i>
+                    <div class="temp">28°</div>
+                    <div class="chance">20%</div>
+                </div>
+                 <div class="hour-card">
+                    <div class="time">09:45 PM</div>
+                    <i class="fas fa-sun"></i>
+                    <div class="temp">27°</div>
+                    <div class="chance">10%</div>
+                </div>
+                 <div class="hour-card">
+                    <div class="time">10:45 PM</div>
+                    <i class="fas fa-cloud"></i>
+                    <div class="temp">32°</div>
+                    <div class="chance">0%</div>
+                </div>
+                 <div class="hour-card">
+                    <div class="time">11:45 PM</div>
+                    <i class="fas fa-cloud-showers-heavy"></i>
+                    <div class="temp">27°</div>
+                    <div class="chance">45%</div>
+                </div>
+                <div class="hour-card">
+                    <div class="time">12:45 AM</div>
+                    <i class="fas fa-cloud"></i>
+                    <div class="temp">26°</div>
+                    <div class="chance">40%</div>
+                </div>
+                <div class="hour-card">
+                    <div class="time">01:45 AM</div>
+                    <i class="fas fa-cloud-sun"></i>
+                    <div class="temp">32°</div>
+                    <div class="chance">0%</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card weather-advisory-card">
+            <h4><i class="fas fa-cloud-sun-rain"></i> Weather-Based Advisory</h4>
+            <p>Recommendations based on next 3 days weather</p>
+            <div class="advisory-section">
+                <h5><i class="fas fa-exclamation-triangle"></i> High Rain Probability</h5>
+                <ul>
+                    <li><i class="fas fa-dot-circle"></i> Delay fertilizer application</li>
+                    <li><i class="fas fa-dot-circle"></i> Monitor for crop diseases</li>
+                    <li><i class="fas fa-dot-circle"></i> Ensure proper drainage</li>
+                </ul>
+            </div>
+        </div>
+            </section>
+
+            <section id="chat" class="page-content" style="display: none;">
+                <div class="page-title-header">
+                    <h1><i class="fas fa-robot"></i> Krishi AI Advisor</h1>
+                    <p>Ask any question about your farming</p>
+                </div>
+
+                <div class="chat-container card">
+                    <div class="chat-messages">
+                        <div class="message assistant-message">
+                            <div class="message-avatar assistant-avatar"><i class="fas fa-robot"></i></div>
+                            <div class="message-content">
+                                <div class="message-bubble">
+                                    <p>Hello Pratham Soni! I'm Krishi AI Advisor. I can help you with crop, soil, fertilizer, pest, and weather advice. Ask me anything!</p>
+                                </div>
+                                <div class="message-actions">
+                                    <button class="btn-listen"><i class="fas fa-volume-up"></i> Listen</button>
+                                    <span class="timestamp">03:53 PM</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="suggested-questions">
+                        <p>Suggested questions:</p>
+                        <div class="suggestions-grid">
+                            <button class="suggestion-btn">What's the best fertilizer for wheat crop?</button>
+                            <button class="suggestion-btn">My crop has yellow leaves, what should I do?</button>
+                            <button class="suggestion-btn">What should I do in today's weather?</button>
+                            <button class="suggestion-btn">When should I spray pesticides?</button>
+                        </div>
+                    </div>
+
+                    <div class="chat-input-area">
+                        <button class="btn-icon"><i class="fas fa-microphone"></i></button>
+                        <input type="text" placeholder="Type your question here...">
+                        <button class="btn-icon btn-send"><i class="fas fa-paper-plane"></i></button>
+                    </div>
+                    <p class="chat-footer">Powered by AI • Advice is for general guidance</p>
+                </div>
+            </section>
+            
+            <section id="voice" class="page-content" style="display: none;">
+                <div class="page-title-header">
+                    <h1><i class="fas fa-headset"></i> Voice Consultation</h1>
+                    <p>Talk about your farming problems, AI will assist you</p>
+                </div>
+
+                <div class="voice-grid">
+                    <div class="card mic-card">
+                        <h5><i class="fas fa-microphone-alt"></i> Microphone</h5>
+                        <p class="card-subtitle">Press mic button to speak</p>
+                        <button class="mic-button" id="micButton">
+                            <i class="fas fa-microphone"></i>
+                        </button>
+                        <span class="mic-status" id="micStatus">Ready to listen</span>
+                    </div>
+
+                    <div class="card conversation-card">
+                        <h5><i class="fas fa-comment-dots"></i> Conversation</h5>
+                        <div class="conversation-area" id="conversationArea">
+                            <div class="conversation-placeholder" id="conversationPlaceholder">
+                                <i class="fas fa-volume-up"></i>
+                                <p>Press mic button to start conversation</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bottom-grid">
+                    <div class="card quick-questions-card">
+                        <h6>Quick Questions:</h6>
+                        <button class="question-btn voice-quick-question">My crop has pests</button>
+                        <button class="question-btn voice-quick-question">Which fertilizer is best?</button>
+                        <button class="question-btn voice-quick-question">How will the weather be?</button>
+                    </div>
+
+                    <div class="features-list-card">
+                        <ul>
+                            <li><i class="fas fa-check-circle"></i> Hindi & English support</li>
+                            <li><i class="fas fa-check-circle"></i> Real-time responses</li>
+                            <li><i class="fas fa-check-circle"></i> Available 24/7</li>
+                        </ul>
+            </section>
+            
+            <section id="market" class="page-content" style="display: none; padding: 0; margin: 0; height: calc(100vh - 60px);">
+                <iframe 
+                    id="marketplaceFrame"
+                    src="https://www.bighaat.com"
+                    style="width: 100%; height: 100%; border: none;"
+                    allow="geolocation; fullscreen"
+                    sandbox="allow-same-origin allow-scripts allow-popups allow-forms"
+                    referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+            </section>
+            
+            <section id="disease" class="page-content" style="display: none; padding: 20px;">
+                <div class="page-title-header">
+                    <h1><i class="fas fa-leaf icon-green"></i> Plant Disease Detection</h1>
+                    <p>Upload an image of a plant leaf to detect potential diseases</p>
+                </div>
+
+                <div class="disease-detection-container">
+                    <div class="card upload-section">
+                        <div class="upload-area" id="uploadArea">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                            <h3>Upload Plant Image</h3>
+                            <p>Drag & drop an image here or click to browse</p>
+                            <input type="file" id="imageUpload" accept="image/*" style="display: none;">
+                            <button class="btn btn-primary" onclick="document.getElementById('imageUpload').click()">
+                                <i class="fas fa-folder-open"></i> Choose Image
+                            </button>
+                        </div>
+                        <div class="preview-container" style="display: none;">
+                            <img id="imagePreview" src="#" alt="Preview" style="max-width: 100%; max-height: 300px; display: none;">
+                            <div class="preview-controls">
+                                <button type="button" class="btn btn-primary" id="detectBtn" disabled>
+                                    <i class="fas fa-search"></i> Detect Disease
+                                </button>
+                                <button type="button" class="btn btn-secondary" id="resetBtn">
+                                    <i class="fas fa-redo"></i> Reset
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card result-section" style="display: none;">
+                        <h3><i class="fas fa-clipboard-check"></i> Detection Results</h3>
+                        <div class="result-content">
+                            <div id="loadingIndicator" class="loading-indicator" style="display: none;">
+                                <div class="spinner"></div>
+                                <p>Analyzing plant image...</p>
+                            </div>
+                            <div id="resultContent">
+                                <div class="disease-card">
+                                    <div class="disease-info">
+                                        <h4>Plant Health Status</h4>
+                                        <div class="health-status" id="healthStatus">
+                                            <span class="status-badge healthy">Healthy</span>
+                                        </div>
+                                        <div class="confidence-meter">
+                                            <div class="confidence-bar">
+                                                <div class="confidence-level" style="width: 0%;"></div>
+                                            </div>
+                                            <span class="confidence-value" id="confidenceValue">0%</span> confidence
+                                        </div>
+                                    </div>
+                                    <div class="disease-details">
+                                        <h4>Possible Disease</h4>
+                                        <p id="diseaseName">No disease detected</p>
+                                        <div class="treatment-tips" id="treatmentTips">
+                                            <h5>Care Tips:</h5>
+                                            <p>Upload an image of a plant leaf to get specific care recommendations.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <style>
+        /* AI Report Styles */
+        .ai-report {
+            background: #fff;
+            border-radius: 10px;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.1);
+            padding: 25px;
+            margin-top: 20px;
+        }
+        
+        .report-header {
+            border-bottom: 2px solid #f0f0f0;
+            padding-bottom: 15px;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        
+        .report-header h3 {
+            margin: 0;
+            color: #2c3e50;
+            font-size: 1.5rem;
+        }
+        
+        .report-meta {
+            display: flex;
+            gap: 15px;
+            color: #7f8c8d;
+            font-size: 0.9rem;
+        }
+        
+        .diagnosis-summary {
+            text-align: center;
+            margin: 20px 0;
+            padding: 20px;
+            background: #f9f9f9;
+            border-radius: 8px;
+        }
+        
+        .diagnosis-badge {
+            display: inline-block;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            font-size: 1rem;
+        }
+        
+        .diagnosis-badge.healthy {
+            background-color: #d4edda;
+            color: #155724;
+        }
+        
+        .diagnosis-badge.diseased {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+        
+        .scientific-name {
+            color: #6c757d;
+            font-style: italic;
+            margin-top: 5px;
+        }
+        
+        .severity-indicator {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 15px 0;
+        }
+        
+        .severity-level {
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+        
+        .severity-level.high {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+        
+        .severity-level.medium {
+            background-color: #fff3cd;
+            color: #856404;
+        }
+        
+        .severity-level.low {
+            background-color: #d4edda;
+            color: #155724;
+        }
+        
+        .report-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 25px 0;
+        }
+        
+        .report-card {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid #28a745;
+        }
+        
+        .report-card h4 {
+            margin: 0 0 10px 0;
+            color: #2c3e50;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .report-card h4 i {
+            color: #28a745;
+        }
+        
+        .symptoms-section, .treatment-section {
+            margin: 25px 0;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 8px;
+        }
+        
+        .symptoms-list, .prevention-list {
+            padding-left: 20px;
+            margin: 10px 0 0 0;
+        }
+        
+        .symptoms-list li, .prevention-list li {
+            margin-bottom: 8px;
+            line-height: 1.5;
+        }
+        
+        .treatment-steps {
+            padding-left: 20px;
+            margin: 10px 0 20px 0;
+        }
+        
+        .treatment-steps li {
+            margin-bottom: 10px;
+            line-height: 1.5;
+        }
+        
+        .similar-diseases {
+            margin-top: 20px;
+            padding-top: 15px;
+            border-top: 1px solid #e9ecef;
+        }
+        
+        .report-footer {
+            margin-top: 30px;
+            padding-top: 15px;
+            border-top: 1px solid #e9ecef;
+            color: #6c757d;
+            font-size: 0.9rem;
+        }
+        
+        .report-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+            width: 100%;
+        }
+        
+        @media print {
+            .no-print {
+                display: none !important;
+            }
+            
+            .ai-report {
+                box-shadow: none;
+                padding: 0;
+            }
+            
+            .report-actions {
+                display: none;
+            }
+        }
+        
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .report-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .report-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .report-meta {
+                width: 100%;
+                justify-content: space-between;
+                margin-top: 10px;
+                padding-top: 10px;
+                border-top: 1px solid #eee;
+            }
+        }
+                .disease-detection-container {
+                    max-width: 1000px;
+                    margin: 0 auto;
+                }
+                
+                .upload-area {
+                    border: 2px dashed #ccc;
+                    border-radius: 8px;
+                    padding: 40px 20px;
+                    text-align: center;
+                    cursor: pointer;
+                    transition: all 0.3s ease;
+                    margin-bottom: 20px;
+                }
+                
+                .upload-area:hover {
+                    border-color: #28a745;
+                    background-color: #f8f9fa;
+                }
+                
+                .upload-area i {
+                    font-size: 48px;
+                    color: #28a745;
+                    margin-bottom: 15px;
+                }
+                
+                .preview-container {
+                    margin-top: 20px;
+                    text-align: center;
+                }
+                
+                .preview-controls {
+                    margin-top: 20px;
+                    display: flex;
+                    gap: 10px;
+                    justify-content: center;
+                }
+                
+                .disease-card {
+                    display: flex;
+                    gap: 20px;
+                    margin-top: 20px;
+                    text-align: left;
+                }
+                
+                .disease-info, .disease-details {
+                    flex: 1;
+                }
+                
+                .status-badge {
+                    display: inline-block;
+                    padding: 5px 10px;
+                    border-radius: 20px;
+                    font-weight: bold;
+                    margin: 10px 0;
+                }
+                
+                .status-badge.healthy {
+                    background-color: #d4edda;
+                    color: #155724;
+                }
+                
+                .status-badge.diseased {
+                    background-color: #f8d7da;
+                    color: #721c24;
+                }
+                
+                .confidence-meter {
+                    margin: 15px 0;
+                }
+                
+                .confidence-bar {
+                    height: 10px;
+                    background-color: #e9ecef;
+                    border-radius: 5px;
+                    margin: 5px 0;
+                    overflow: hidden;
+                }
+                
+                .confidence-level {
+                    height: 100%;
+                    background: linear-gradient(90deg, #28a745, #20c997);
+                    width: 0%;
+                    transition: width 0.5s ease;
+                }
+                
+                .confidence-value {
+                    font-weight: bold;
+                    color: #28a745;
+                }
+                
+                .treatment-tips {
+                    background-color: #f8f9fa;
+                    border-left: 4px solid #28a745;
+                    padding: 10px 15px;
+                    margin-top: 15px;
+                    border-radius: 0 4px 4px 0;
+                }
+                
+                .loading-indicator {
+                    text-align: center;
+                    padding: 30px;
+                }
+                
+                .spinner {
+                    border: 4px solid rgba(0, 0, 0, 0.1);
+                    width: 36px;
+                    height: 36px;
+                    border-radius: 50%;
+                    border-left-color: #28a745;
+                    animation: spin 1s linear infinite;
+                    margin: 0 auto 15px;
+                }
+                
+                @keyframes spin {
+                    0% { transform: rotate(0deg); }
+                    100% { transform: rotate(360deg); }
+                }
+            </style>
+            
+            <section id="calculator" class="page-content" style="display: none;">
+                <div class="page-title-header">
+                    <h1><i class="fas fa-calculator icon-blue"></i> Fertilizer Calculator</h1>
+                    <p>Get precise fertilizer quantities for your crop</p>
+                </div>
+
+                <div class="calculator-layout">
+                    <div class="card calculator-form-card">
+                        <h4><i class="fas fa-seedling"></i> Crop Details</h4>
+                        <p class="card-subtitle">Enter your information</p>
+                        <form id="fertilizer-form">
+                            <div class="form-group">
+                                <label for="calc-crop">Select Crop</label>
+                                <select id="calc-crop" required>
+                                    <option value="" disabled selected>Select crop</option>
+                                    <option value="wheat">Wheat</option>
+                                    <option value="rice">Rice (Paddy)</option>
+                                    <option value="maize">Maize (Corn)</option>
+                                    <option value="sugarcane">Sugarcane</option>
+                                    <option value="cotton">Cotton</option>
+                                    <option value="groundnut">Groundnut (Peanut)</option>
+                                    <option value="soybean">Soybean</option>
+                                    <option value="pigeon_pea">Pigeon Pea (Arhar/Toor)</option>
+                                    <option value="chickpea">Chickpea (Chana)</option>
+                                    <option value="lentil">Lentil (Masoor)</option>
+                                    <option value="mung_bean">Mung Bean (Moong)</option>
+                                    <option value="black_gram">Black Gram (Urad)</option>
+                                    <option value="paddy">Paddy (Dhan)</option>
+                                    <option value="bajra">Pearl Millet (Bajra)</option>
+                                    <option value="jowar">Sorghum (Jowar)</option>
+                                    <option value="ragi">Finger Millet (Ragi)</option>
+                                    <option value="barley">Barley (Jau)</option>
+                                    <option value="mustard">Mustard (Sarson)</option>
+                                    <option value="sunflower">Sunflower</option>
+                                    <option value="sesame">Sesame (Til)</option>
+                                    <option value="safflower">Safflower (Kusum)</option>
+                                    <option value="potato">Potato</option>
+                                    <option value="onion">Onion</option>
+                                    <option value="tomato">Tomato</option>
+                                    <option value="brinjal">Brinjal (Eggplant)</option>
+                                    <option value="chili">Chili (Mirchi)</option>
+                                    <option value="okra">Lady's Finger (Bhindi)</option>
+                                    <option value="cucumber">Cucumber (Kheera)</option>
+                                    <option value="bitter_gourd">Bitter Gourd (Karela)</option>
+                                    <option value="bottle_gourd">Bottle Gourd (Lauki)</option>
+                                    <option value="pumpkin">Pumpkin (Kaddu)</option>
+                                    <option value="watermelon">Watermelon</option>
+                                    <option value="mango">Mango</option>
+                                    <option value="banana">Banana</option>
+                                    <option value="guava">Guava</option>
+                                    <option value="orange">Orange</option>
+                                    <option value="lemon">Lemon (Nimbu)</option>
+                                    <option value="pomegranate">Pomegranate (Anar)</option>
+                                    <option value="grapes">Grapes (Angur)</option>
+                                    </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="calc-area">Land Area (acres)</label>
+                                <input type="number" id="calc-area" value="20" required min="0.1" step="0.1">
+                            </div>
+                            <div class="form-group">
+                                <label for="calc-soil">Soil Type</label>
+                                <select id="calc-soil" required>
+                                    <option value="" disabled selected>Select soil type</option>
+                                    <option value="alluvial">Alluvial</option>
+                                    <option value="black">Black Soil</option>
+                                    <option value="red">Red Soil</option>
+                                    <option value="laterite">Laterite</option>
+                                    </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="calc-stage">Growth Stage</label>
+                                <select id="calc-stage" required>
+                                    <option value="" disabled selected>Select stage</option>
+                                    <option value="sowing">Sowing/Planting</option>
+                                    <option value="vegetative">Vegetative</option>
+                                    <option value="flowering">Flowering</option>
+                                    <option value="fruiting">Fruiting/Grain Filling</option>
+                                </select>
+                            </div>
+                            <div class="form-actions">
+                                <button type="submit" class="btn btn-primary"><i class="fas fa-calculator"></i> Calculate</button>
+                                <button type="reset" class="btn btn-secondary"><i class="fas fa-undo"></i> Reset</button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <div class="card calculator-result-card">
+                        <div class="placeholder-content">
+                             <i class="fas fa-calculator-alt"></i> <p>Fill in the details and click Calculate</p>
+                        </div>
+                        <div id="calculator-results" style="display: none;">
+                           <h4><i class="fas fa-flask"></i> Recommended Dosage</h4>
+                           <div class="result-item">
+                                <span class="nutrient-name">Nitrogen (N)</span>
+                                <span class="nutrient-value" id="result-n">-- kg</span>
+                           </div>
+                           <div class="result-item">
+                                <span class="nutrient-name">Phosphorus (P)</span>
+                                <span class="nutrient-value" id="result-p">-- kg</span>
+                           </div>
+                           <div class="result-item">
+                                <span class="nutrient-name">Potassium (K)</span>
+                                <span class="nutrient-value" id="result-k">-- kg</span>
+                           </div>
+                           <p class="result-note">Note: Quantities are approximate for the selected area. Adjust based on soil test results.</p>
+                       </div>
+                    </div>
+                </div>
+
+                <div class="card important-tips-card">
+                     <h4><i class="fas fa-lightbulb icon-orange"></i> Important Tips</h4>
+                     <ul>
+                         <li>Always apply fertilizers in morning or evening</li>
+                         <li>Irrigate after fertilizer application</li>
+                         <li>Adjust quantities based on soil testing</li>
+                         <li>Avoid application 24 hours before/after rain</li>
+                     </ul>
+                </div>
+            </section>
+
+            <section id="guides" class="page-content" style="display: none;">
+                <div class="page-title-header">
+                    <h1><i class="fas fa-book-open icon-green"></i> Crop Growing Guides</h1>
+                    <p>Detailed farming information and growing advice</p>
+                </div>
+
+                <div class="guides-search-bar">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Search crops...">
+                </div>
+
+                <div class="crop-guides-grid">
+                    <!-- Cereals & Millets -->
+                    <div class="crop-guide-card">
+                        <img src="Images/Crop Guide/wheat.jpg" alt="Wheat field">
+                        <div class="crop-card-content">
+                            <div class="crop-card-header">
+                                <h3>Wheat</h3>
+                                <span class="crop-season rabi">Rabi (Oct-Mar)</span>
+                            </div>
+                            <ul class="crop-stats">
+                                <li><i class="fas fa-calendar-alt"></i> 120-130 days</li>
+                                <li><i class="fas fa-weight-hanging"></i> 40-50 q/ha</li>
+                            </ul>
+                            <a href="#" class="btn btn-read-guide">Read Guide <i class="fas fa-chevron-right"></i></a>
+                        </div>
+                    </div>
+
+                    <div class="crop-guide-card">
+                        <img src="Images/Crop Guide/rice.jpg" alt="Rice paddy field">
+                        <div class="crop-card-content">
+                            <div class="crop-card-header">
+                                <h3>Rice (Paddy)</h3>
+                                <span class="crop-season kharif">Kharif (Jun-Nov)</span>
+                            </div>
+                            <ul class="crop-stats">
+                                <li><i class="fas fa-calendar-alt"></i> 120-140 days</li>
+                                <li><i class="fas fa-weight-hanging"></i> 50-60 q/ha</li>
+                            </ul>
+                            <a href="#" class="btn btn-read-guide">Read Guide <i class="fas fa-chevron-right"></i></a>
+                        </div>
+                    </div>
+
+                    <div class="crop-guide-card">
+                        <img src="Images/Crop Guide/maize.jpg" alt="Maize corn">
+                        <div class="crop-card-content">
+                            <div class="crop-card-header">
+                                <h3>Maize (Corn)</h3>
+                                <span class="crop-season kharif">Kharif/Rabi</span>
+                            </div>
+                            <ul class="crop-stats">
+                                <li><i class="fas fa-calendar-alt"></i> 90-110 days</li>
+                                <li><i class="fas fa-weight-hanging"></i> 60-80 q/ha</li>
+                            </ul>
+                            <a href="#" class="btn btn-read-guide">Read Guide <i class="fas fa-chevron-right"></i></a>
+                        </div>
+                    </div>
+
+                    <div class="crop-guide-card">
+                        <img src="Images/Crop Guide/millet.jpg" alt="Pearl Millet">
+                        <div class="crop-card-content">
+                            <div class="crop-card-header">
+                                <h3>Pearl Millet (Bajra)</h3>
+                                <span class="crop-season kharif">Kharif (Jun-Oct)</span>
+                            </div>
+                            <ul class="crop-stats">
+                                <li><i class="fas fa-calendar-alt"></i> 75-100 days</li>
+                                <li><i class="fas fa-weight-hanging"></i> 15-20 q/ha</li>
+                            </ul>
+                            <a href="#" class="btn btn-read-guide">Read Guide <i class="fas fa-chevron-right"></i></a>
+                        </div>
+                    </div>
+
+                    <div class="crop-guide-card">
+                        <img src="Images/Crop Guide/Sorghum.jpg" alt="Sorghum">
+                        <div class="crop-card-content">
+                            <div class="crop-card-header">
+                                <h3>Sorghum (Jowar)</h3>
+                                <span class="crop-season kharif">Kharif/Rabi</span>
+                            </div>
+                            <ul class="crop-stats">
+                                <li><i class="fas fa-calendar-alt"></i> 100-120 days</li>
+                                <li><i class="fas fa-weight-hanging"></i> 25-30 q/ha</li>
+                            </ul>
+                            <a href="#" class="btn btn-read-guide">Read Guide <i class="fas fa-chevron-right"></i></a>
+                        </div>
+                    </div>
+
+                    <!-- Pulses -->
+                    <div class="crop-guide-card">
+                        <img src="Images/Crop Guide/Chickpea.jpg" alt="Chickpea">
+                        <div class="crop-card-content">
+                            <div class="crop-card-header">
+                                <h3>Chickpea (Chana)</h3>
+                                <span class="crop-season rabi">Rabi (Oct-Mar)</span>
+                            </div>
+                            <ul class="crop-stats">
+                                <li><i class="fas fa-calendar-alt"></i> 90-120 days</li>
+                                <li><i class="fas fa-weight-hanging"></i> 15-25 q/ha</li>
+                            </ul>
+                            <a href="#" class="btn btn-read-guide">Read Guide <i class="fas fa-chevron-right"></i></a>
+                        </div>
+                    </div>
+
+                    <div class="crop-guide-card">
+                        <img src="Images/Crop Guide/Pigeon Pea.jpg" alt="Pigeon Pea">
+                        <div class="crop-card-content">
+                            <div class="crop-card-header">
+                                <h3>Pigeon Pea (Arhar)</h3>
+                                <span class="crop-season kharif">Kharif (Jun-Dec)</span>
+                            </div>
+                            <ul class="crop-stats">
+                                <li><i class="fas fa-calendar-alt"></i> 150-180 days</li>
+                                <li><i class="fas fa-weight-hanging"></i> 10-15 q/ha</li>
+                            </ul>
+                            <a href="#" class="btn btn-read-guide">Read Guide <i class="fas fa-chevron-right"></i></a>
+                        </div>
+                    </div>
+
+                    <div class="crop-guide-card">
+                        <img src="Images/Crop Guide/Mung Bean.jpg" alt="Mung Bean">
+                        <div class="crop-card-content">
+                            <div class="crop-card-header">
+                                <h3>Mung Bean (Moong)</h3>
+                                <span class="crop-season kharif">Kharif/Summer</span>
+                            </div>
+                            <ul class="crop-stats">
+                                <li><i class="fas fa-calendar-alt"></i> 60-75 days</li>
+                                <li><i class="fas fa-weight-hanging"></i> 8-12 q/ha</li>
+                            </ul>
+                            <a href="#" class="btn btn-read-guide">Read Guide <i class="fas fa-chevron-right"></i></a>
+                        </div>
+                    </div>
+
+                    <!-- Oilseeds -->
+                    <div class="crop-guide-card">
+                        <img src="Images/Crop Guide/Mustard.jpg" alt="Mustard">
+                        <div class="crop-card-content">
+                            <div class="crop-card-header">
+                                <h3>Mustard (Sarson)</h3>
+                                <span class="crop-season rabi">Rabi (Oct-Mar)</span>
+                            </div>
+                            <ul class="crop-stats">
+                                <li><i class="fas fa-calendar-alt"></i> 110-140 days</li>
+                                <li><i class="fas fa-weight-hanging"></i> 12-15 q/ha</li>
+                            </ul>
+                            <a href="#" class="btn btn-read-guide">Read Guide <i class="fas fa-chevron-right"></i></a>
+                        </div>
+                    </div>
+
+                    <div class="crop-guide-card">
+                        <img src="Images/Crop Guide/Groundnut.jpg" alt="Groundnut">
+                        <div class="crop-card-content">
+                            <div class="crop-card-header">
+                                <h3>Groundnut (Peanut)</h3>
+                                <span class="crop-season kharif">Kharif (Jun-Oct)</span>
+                            </div>
+                            <ul class="crop-stats">
+                                <li><i class="fas fa-calendar-alt"></i> 100-130 days</li>
+                                <li><i class="fas fa-weight-hanging"></i> 20-25 q/ha</li>
+                            </ul>
+                            <a href="#" class="btn btn-read-guide">Read Guide <i class="fas fa-chevron-right"></i></a>
+                        </div>
+                    </div>
+
+                    <!-- Cash Crops -->
+                    <div class="crop-guide-card">
+                        <img src="Images/Crop Guide/Cotton.jpg" alt="Cotton">
+                        <div class="crop-card-content">
+                            <div class="crop-card-header">
+                                <h3>Cotton</h3>
+                                <span class="crop-season kharif">Kharif (May-Oct)</span>
+                            </div>
+                            <ul class="crop-stats">
+                                <li><i class="fas fa-calendar-alt"></i> 150-180 days</li>
+                                <li><i class="fas fa-weight-hanging"></i> 15-20 q/ha</li>
+                            </ul>
+                            <a href="#" class="btn btn-read-guide">Read Guide <i class="fas fa-chevron-right"></i></a>
+                        </div>
+                    </div>
+
+                    <div class="crop-guide-card">
+                        <img src="Images/Crop Guide/Sugarcane.jpg" alt="Sugarcane">
+                        <div class="crop-card-content">
+                            <div class="crop-card-header">
+                                <h3>Sugarcane</h3>
+                                <span class="crop-season year-round">Year-round</span>
+                            </div>
+                            <ul class="crop-stats">
+                                <li><i class="fas fa-calendar-alt"></i> 10-12 months</li>
+                                <li><i class="fas fa-weight-hanging"></i> 700-1000 q/ha</li>
+                            </ul>
+                            <a href="#" class="btn btn-read-guide">Read Guide <i class="fas fa-chevron-right"></i></a>
+                        </div>
+                    </div>
+
+                    <!-- Vegetables -->
+                    <div class="crop-guide-card">
+                        <img src="Images/Crop Guide/Tomato.jpg" alt="Tomato">
+                        <div class="crop-card-content">
+                            <div class="crop-card-header">
+                                <h3>Tomato</h3>
+                                <span class="crop-season year-round">Year-round</span>
+                            </div>
+                            <ul class="crop-stats">
+                                <li><i class="fas fa-calendar-alt"></i> 60-80 days</li>
+                                <li><i class="fas fa-weight-hanging"></i> 400-600 q/ha</li>
+                            </ul>
+                            <a href="#" class="btn btn-read-guide">Read Guide <i class="fas fa-chevron-right"></i></a>
+                        </div>
+                    </div>
+
+                    <div class="crop-guide-card">
+                        <img src="Images/Crop Guide/Potato.jpg" alt="Potato">
+                        <div class="crop-card-content">
+                            <div class="crop-card-header">
+                                <h3>Potato</h3>
+                                <span class="crop-season rabi">Rabi (Oct-Feb)</span>
+                            </div>
+                            <ul class="crop-stats">
+                                <li><i class="fas fa-calendar-alt"></i> 90-100 days</li>
+                                <li><i class="fas fa-weight-hanging"></i> 250-300 q/ha</li>
+                            </ul>
+                            <a href="#" class="btn btn-read-guide">Read Guide <i class="fas fa-chevron-right"></i></a>
+                        </div>
+                    </div>
+
+                    <div class="crop-guide-card">
+                        <img src="Images/Crop Guide/Onion.jpg" alt="Onion">
+                        <div class="crop-card-content">
+                            <div class="crop-card-header">
+                                <h3>Onion</h3>
+                                <span class="crop-season rabi">Rabi (Oct-Mar)</span>
+                            </div>
+                            <ul class="crop-stats">
+                                <li><i class="fas fa-calendar-alt"></i> 120-150 days</li>
+                                <li><i class="fas fa-weight-hanging"></i> 250-300 q/ha</li>
+                            </ul>
+                            <a href="#" class="btn btn-read-guide">Read Guide <i class="fas fa-chevron-right"></i></a>
+                        </div>
+                    </div>
+
+                    <div class="crop-guide-card">
+                        <img src="Images/Crop Guide/Chili.jpg" alt="Chili">
+                        <div class="crop-card-content">
+                            <div class="crop-card-header">
+                                <h3>Chili (Mirchi)</h3>
+                                <span class="crop-season kharif">Kharif/Rabi</span>
+                            </div>
+                            <ul class="crop-stats">
+                                <li><i class="fas fa-calendar-alt"></i> 90-120 days</li>
+                                <li><i class="fas fa-weight-hanging"></i> 100-150 q/ha</li>
+                            </ul>
+                            <a href="#" class="btn btn-read-guide">Read Guide <i class="fas fa-chevron-right"></i></a>
+                        </div>
+                    </div>
+
+                    <div class="crop-guide-card">
+                        <img src="Images/Crop Guide/Brinjal.jpg" alt="Brinjal">
+                        <div class="crop-card-content">
+                            <div class="crop-card-header">
+                                <h3>Brinjal (Eggplant)</h3>
+                                <span class="crop-season year-round">Year-round</span>
+                            </div>
+                            <ul class="crop-stats">
+                                <li><i class="fas fa-calendar-alt"></i> 100-120 days</li>
+                                <li><i class="fas fa-weight-hanging"></i> 300-400 q/ha</li>
+                            </ul>
+                            <a href="#" class="btn btn-read-guide">Read Guide <i class="fas fa-chevron-right"></i></a>
+                        </div>
+                    </div>
+
+                    <div class="crop-guide-card">
+                        <img src="Images/Crop Guide/Lady's Finger.jpg" alt="Okra">
+                        <div class="crop-card-content">
+                            <div class="crop-card-header">
+                                <h3>Lady's Finger (Bhindi)</h3>
+                                <span class="crop-season kharif">Kharif/Summer</span>
+                            </div>
+                            <ul class="crop-stats">
+                                <li><i class="fas fa-calendar-alt"></i> 45-60 days</li>
+                                <li><i class="fas fa-weight-hanging"></i> 80-120 q/ha</li>
+                            </ul>
+                            <a href="#" class="btn btn-read-guide">Read Guide <i class="fas fa-chevron-right"></i></a>
+                        </div>
+                    </div>
+
+                    <!-- Fruits -->
+                    <div class="crop-guide-card">
+                        <img src="Images/Crop Guide/Mango.jpg" alt="Mango">
+                        <div class="crop-card-content">
+                            <div class="crop-card-header">
+                                <h3>Mango</h3>
+                                <span class="crop-season year-round">Perennial</span>
+                            </div>
+                            <ul class="crop-stats">
+                                <li><i class="fas fa-calendar-alt"></i> 4-5 years to fruit</li>
+                                <li><i class="fas fa-weight-hanging"></i> 100-150 q/ha</li>
+                            </ul>
+                            <a href="#" class="btn btn-read-guide">Read Guide <i class="fas fa-chevron-right"></i></a>
+                        </div>
+                    </div>
+
+                    <div class="crop-guide-card">
+                        <img src="Images/Crop Guide/Banana.jpg" alt="Banana">
+                        <div class="crop-card-content">
+                            <div class="crop-card-header">
+                                <h3>Banana</h3>
+                                <span class="crop-season year-round">Year-round</span>
+                            </div>
+                            <ul class="crop-stats">
+                                <li><i class="fas fa-calendar-alt"></i> 12-15 months</li>
+                                <li><i class="fas fa-weight-hanging"></i> 300-500 q/ha</li>
+                            </ul>
+                            <a href="#" class="btn btn-read-guide">Read Guide <i class="fas fa-chevron-right"></i></a>
+                        </div>
+                    </div>
+
+                    <div class="crop-guide-card">
+                        <img src="Images/Crop Guide/Guava.jpg" alt="Guava">
+                        <div class="crop-card-content">
+                            <div class="crop-card-header">
+                                <h3>Guava</h3>
+                                <span class="crop-season year-round">Year-round</span>
+                            </div>
+                            <ul class="crop-stats">
+                                <li><i class="fas fa-calendar-alt"></i> 2-3 years to fruit</li>
+                                <li><i class="fas fa-weight-hanging"></i> 200-300 q/ha</li>
+                            </ul>
+                            <a href="#" class="btn btn-read-guide">Read Guide <i class="fas fa-chevron-right"></i></a>
+                        </div>
+                    </div>
+
+                    <div class="crop-guide-card">
+                        <img src="Images/Crop Guide/Citrus.jpg" alt="Citrus">
+                        <div class="crop-card-content">
+                            <div class="crop-card-header">
+                                <h3>Citrus (Orange/Lemon)</h3>
+                                <span class="crop-season year-round">Year-round</span>
+                            </div>
+                            <ul class="crop-stats">
+                                <li><i class="fas fa-calendar-alt"></i> 3-5 years to fruit</li>
+                                <li><i class="fas fa-weight-hanging"></i> 150-200 q/ha</li>
+                            </ul>
+                            <a href="#" class="btn btn-read-guide">Read Guide <i class="fas fa-chevron-right"></i></a>
+                        </div>
+                    </div>
+
+                    <!-- Spices -->
+                    <div class="crop-guide-card">
+                        <img src="Images/Crop Guide/Turmeric.jpg" alt="Turmeric">
+                        <div class="crop-card-content">
+                            <div class="crop-card-header">
+                                <h3>Turmeric (Haldi)</h3>
+                                <span class="crop-season kharif">Kharif (May-Oct)</span>
+                            </div>
+                            <ul class="crop-stats">
+                                <li><i class="fas fa-calendar-alt"></i> 7-9 months</li>
+                                <li><i class="fas fa-weight-hanging"></i> 200-300 q/ha</li>
+                            </ul>
+                            <a href="#" class="btn btn-read-guide">Read Guide <i class="fas fa-chevron-right"></i></a>
+                        </div>
+                    </div>
+
+                    <div class="crop-guide-card">
+                        <img src="Images/Crop Guide/Ginger.jpg" alt="Ginger">
+                        <div class="crop-card-content">
+                            <div class="crop-card-header">
+                                <h3>Ginger (Adrak)</h3>
+                                <span class="crop-season kharif">Kharif (Apr-Oct)</span>
+                            </div>
+                            <ul class="crop-stats">
+                                <li><i class="fas fa-calendar-alt"></i> 8-10 months</li>
+                                <li><i class="fas fa-weight-hanging"></i> 150-200 q/ha</li>
+                            </ul>
+                            <a href="#" class="btn btn-read-guide">Read Guide <i class="fas fa-chevron-right"></i></a>
+                        </div>
+                    </div>
+
+                    <div class="crop-guide-card">
+                        <img src="Images/Crop Guide/Cardamom.jpg" alt="Cardamom">
+                        <div class="crop-card-content">
+                            <div class="crop-card-header">
+                                <h3>Cardamom (Elaichi)</h3>
+                                <span class="crop-season year-round">Perennial</span>
+                            </div>
+                            <ul class="crop-stats">
+                                <li><i class="fas fa-calendar-alt"></i> 3 years to fruit</li>
+                                <li><i class="fas fa-weight-hanging"></i> 1-2 q/ha (dry)</li>
+                            </ul>
+                            <a href="#" class="btn btn-read-guide">Read Guide <i class="fas fa-chevron-right"></i></a>
+                        </div>
+                    </div>
+
+                    <!-- Commercial Crops -->
+                    <div class="crop-guide-card">
+                        <img src="Images/Crop Guide/Coffee.jpeg" alt="Coffee">
+                        <div class="crop-card-content">
+                            <div class="crop-card-header">
+                                <h3>Coffee</h3>
+                                <span class="crop-season year-round">Perennial</span>
+                            </div>
+                            <ul class="crop-stats">
+                                <li><i class="fas fa-calendar-alt"></i> 3-4 years to fruit</li>
+                                <li><i class="fas fa-weight-hanging"></i> 0.8-1.2 q/ha</li>
+                            </ul>
+                            <a href="#" class="btn btn-read-guide">Read Guide <i class="fas fa-chevron-right"></i></a>
+                        </div>
+                    </div>
+
+                    <div class="crop-guide-card">
+                        <img src="Images/Crop Guide/Tea.jpg" alt="Tea">
+                        <div class="crop-card-content">
+                            <div class="crop-card-header">
+                                <h3>Tea</h3>
+                                <span class="crop-season year-round">Perennial</span>
+                            </div>
+                            <ul class="crop-stats">
+                                <li><i class="fas fa-calendar-alt"></i> 3 years to mature</li>
+                                <li><i class="fas fa-weight-hanging"></i> 20-30 q/ha</li>
+                            </ul>
+                            <a href="#" class="btn btn-read-guide">Read Guide <i class="fas fa-chevron-right"></i></a>
+                        </div>
+                    </div>
+
+                    <!-- Additional Crops -->
+                    <div class="crop-guide-card">
+                        <img src="Images/Crop Guide/Sunflower.jpg" alt="Sunflower">
+                        <div class="crop-card-content">
+                            <div class="crop-card-header">
+                                <h3>Sunflower</h3>
+                                <span class="crop-season kharif">Kharif/Rabi</span>
+                            </div>
+                            <ul class="crop-stats">
+                                <li><i class="fas fa-calendar-alt"></i> 90-100 days</li>
+                                <li><i class="fas fa-weight-hanging"></i> 15-20 q/ha</li>
+                            </ul>
+                            <a href="#" class="btn btn-read-guide">Read Guide <i class="fas fa-chevron-right"></i></a>
+                        </div>
+                    </div>
+
+                    <div class="crop-guide-card">
+                        <img src="Images/Crop Guide/Sesame.jpg" alt="Sesame">
+                        <div class="crop-card-content">
+                            <div class="crop-card-header">
+                                <h3>Sesame (Til)</h3>
+                                <span class="crop-season kharif">Kharif (Jun-Oct)</span>
+                            </div>
+                            <ul class="crop-stats">
+                                <li><i class="fas fa-calendar-alt"></i> 90-100 days</li>
+                                <li><i class="fas fa-weight-hanging"></i> 3-5 q/ha</li>
+                            </ul>
+                            <a href="#" class="btn btn-read-guide">Read Guide <i class="fas fa-chevron-right"></i></a>
+                        </div>
+                    </div>
+
+                    <div class="crop-guide-card">
+                        <img src="Images/Crop Guide/Safflower.jpeg" alt="Safflower">
+                        <div class="crop-card-content">
+                            <div class="crop-card-header">
+                                <h3>Safflower (Kusum)</h3>
+                                <span class="crop-season rabi">Rabi (Oct-Mar)</span>
+                            </div>
+                            <ul class="crop-stats">
+                                <li><i class="fas fa-calendar-alt"></i> 120-150 days</li>
+                                <li><i class="fas fa-weight-hanging"></i> 8-12 q/ha</li>
+                            </ul>
+                            <a href="#" class="btn btn-read-guide">Read Guide <i class="fas fa-chevron-right"></i></a>
+                        </div>
+                    </div>
+
+                    <div class="crop-guide-card">
+                        <img src="Images/Crop Guide/Soybean.jpg" alt="Soybean">
+                        <div class="crop-card-content">
+                            <div class="crop-card-header">
+                                <h3>Soybean</h3>
+                                <span class="crop-season kharif">Kharif (Jun-Oct)</span>
+                            </div>
+                            <ul class="crop-stats">
+                                <li><i class="fas fa-calendar-alt"></i> 90-110 days</li>
+                                <li><i class="fas fa-weight-hanging"></i> 20-25 q/ha</li>
+                            </ul>
+                            <a href="#" class="btn btn-read-guide">Read Guide <i class="fas fa-chevron-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="alerts" class="page-content" style="display: none;">
+                <div class="page-title-header alerts-header">
+                    <div>
+                        <h1><i class="fas fa-bell icon-orange"></i> Disease & Pest Alerts</h1>
+                        <p>Real-time alerts for Narsinghpur, undefined</p>
+                    </div>
+                    <button class="btn btn-danger active-alerts-btn">
+                       <i class="fas fa-exclamation-triangle"></i> 4 Active Alerts
+                    </button>
+                </div>
+
+                <div class="alerts-filter-tabs">
+                    <button class="filter-tab active"><i class="fas fa-th-list"></i> All Alerts</button>
+                    <button class="filter-tab"><i class="fas fa-bug"></i> Pest Alerts</button>
+                    <button class="filter-tab"><i class="fas fa-cloud-sun-rain"></i> Weather Alerts</button>
+                    <button class="filter-tab"><i class="fas fa-leaf"></i> Disease Alerts</button>
+                </div>
+
+                <div class="alerts-list">
+                     <div class="alert-item high-priority card">
+                         <div class="alert-header">
+                             <div class="alert-icon-title">
+                                <span class="alert-icon"><i class="fas fa-bug"></i></span>
+                                <div class="alert-title-info">
+                                    <h3>Fall Armyworm Attack</h3>
+                                    <span><i class="fas fa-map-marker-alt"></i> Gorakhpur, Deoria districts</span>
+                                    <span class="alert-tag new-tag">New</span>
+                                    <span class="alert-date"><i class="fas fa-calendar-alt"></i> Oct 14, 2025</span>
+                                    <span class="alert-crop"><i class="fas fa-seedling"></i> Maize</span>
+                                </div>
+                             </div>
+                             <span class="priority-badge high">High</span>
+                         </div>
+                         <div class="alert-details">
+                             <h4>Symptoms/Details:</h4>
+                             <p>Irregular holes in leaves, sawdust-like droppings, damaged young plants.</p>
+                             <h4>Recommended Solution:</h4>
+                             <p>Apply Emamectin Benzoate 5% SG @ 0.4g/liter or Chlorantraniliprole 18.5% SC.</p>
+                         </div>
+                         <div class="alert-actions">
+                             <button class="btn btn-acknowledge"><i class="fas fa-check"></i> Acknowledge Alert</button>
+                             <a href="#" class="learn-more-link">Learn More <i class="fas fa-external-link-alt"></i></a>
+                         </div>
+                    </div>
+
+                    <div class="alert-item medium-priority card">
+                         <div class="alert-header">
+                              <div class="alert-icon-title">
+                                <span class="alert-icon weather"><i class="fas fa-cloud-showers-heavy"></i></span>
+                                <div class="alert-title-info">
+                                    <h3>Heavy Rainfall Alert</h3>
+                                     <span><i class="fas fa-map-marker-alt"></i> Eastern UP</span>
+                                    <span class="alert-tag new-tag">New</span>
+                                    <span class="alert-date"><i class="fas fa-calendar-alt"></i> Oct 16, 2025</span>
+                                     <span class="alert-crop"><i class="fas fa-seedling"></i> All crops</span>
+                                </div>
+                             </div>
+                             <span class="priority-badge medium">Medium</span>
+                         </div>
+                         <div class="alert-details">
+                             <h4>Symptoms/Details:</h4>
+                             <p>Waterlogging expected, possible flooding in low-lying areas.</p>
+                             <h4>Recommended Solution:</h4>
+                             <p>Ensure proper drainage, delay fertilizer application, harvest mature crops.</p>
+                         </div>
+                         <div class="alert-actions">
+                             <button class="btn btn-acknowledge"><i class="fas fa-check"></i> Acknowledge Alert</button>
+                             <a href="#" class="learn-more-link">Learn More <i class="fas fa-external-link-alt"></i></a>
+                         </div>
+                    </div>
+
+                    <div class="alert-item high-priority card">
+                         <div class="alert-header">
+                              <div class="alert-icon-title">
+                                <span class="alert-icon disease"><i class="fas fa-leaf"></i></span>
+                                 <div class="alert-title-info">
+                                    <h3>Wheat Rust Disease</h3>
+                                     <span><i class="fas fa-map-marker-alt"></i> Gorakhpur, Maharajganj</span>
+                                    <span class="alert-tag new-tag">New</span>
+                                     <span class="alert-date"><i class="fas fa-calendar-alt"></i> Oct 15, 2025</span>
+                                     <span class="alert-crop"><i class="fas fa-seedling"></i> Wheat</span>
+                                </div>
+                             </div>
+                             <span class="priority-badge high">High</span>
+                         </div>
+                         <div class="alert-details">
+                             <h4>Symptoms/Details:</h4>
+                             <p>Orange-red pustules on leaves and stems, reduced grain quality.</p>
+                             <h4>Recommended Solution:</h4>
+                             <p>Spray Propiconazole 25% EC @ 0.1% or Tebuconazole 2% DS powder dusting.</p>
+                         </div>
+                         <div class="alert-actions">
+                             <button class="btn btn-acknowledge"><i class="fas fa-check"></i> Acknowledge Alert</button>
+                             <a href="#" class="learn-more-link">Learn More <i class="fas fa-external-link-alt"></i></a>
+                         </div>
+                    </div>
+
+                     <div class="alert-item medium-priority card">
+                         <div class="alert-header">
+                              <div class="alert-icon-title">
+                                <span class="alert-icon"><i class="fas fa-bug"></i></span>
+                                <div class="alert-title-info">
+                                    <h3>Aphid Infestation</h3>
+                                    <span><i class="fas fa-map-marker-alt"></i> Multiple districts</span>
+                                    <span class="alert-date"><i class="fas fa-calendar-alt"></i> Oct 13, 2025</span>
+                                    <span class="alert-crop"><i class="fas fa-seedling"></i> Mustard, Wheat</span>
+                                </div>
+                             </div>
+                             <span class="priority-badge medium">Medium</span>
+                         </div>
+                         <div class="alert-details">
+                             <h4>Symptoms/Details:</h4>
+                             <p>Clusters below leaves, honeydew, yellowing, stunted growth.</p>
+                             <h4>Recommended Solution:</h4>
+                             <p>Apply Dimethoate 30% EC @ 1.5-2 ml/liter or use Neem oil spray.</p>
+                         </div>
+                         <div class="alert-actions">
+                              <span class="acknowledged-text"><i class="fas fa-check-circle"></i> Acknowledged</span>
+                             <a href="#" class="learn-more-link">Learn More <i class="fas fa-external-link-alt"></i></a>
+                         </div>
+                    </div>
+
+                     <div class="alert-item low-priority card">
+                         <div class="alert-header">
+                              <div class="alert-icon-title">
+                                <span class="alert-icon weather"><i class="fas fa-temperature-low"></i></span>
+                                 <div class="alert-title-info">
+                                    <h3>Temperature Drop Alert</h3>
+                                     <span><i class="fas fa-map-marker-alt"></i> Northern districts</span>
+                                     <span class="alert-tag new-tag">New</span>
+                                    <span class="alert-date"><i class="fas fa-calendar-alt"></i> Oct 17, 2025</span>
+                                     <span class="alert-crop"><i class="fas fa-seedling"></i> Vegetables</span>
+                                </div>
+                             </div>
+                             <span class="priority-badge low">Low</span>
+                         </div>
+                         <div class="alert-details">
+                             <h4>Symptoms/Details:</h4>
+                             <p>Night temperature may drop to 12°C, risk of cold stress in sensitive crops.</p>
+                             <h4>Recommended Solution:</h4>
+                             <p>Use mulching, cover sensitive plants, irrigate during day hours.</p>
+                         </div>
+                         <div class="alert-actions">
+                             <button class="btn btn-acknowledge"><i class="fas fa-check"></i> Acknowledge Alert</button>
+                             <a href="#" class="learn-more-link">Learn More <i class="fas fa-external-link-alt"></i></a>
+                         </div>
+                    </div>
+
+                </div>
+            </section>
+            
+            <section id="community" class="page-content" style="display: none;">
+                <div class="page-title-header">
+                    <h1><i class="fas fa-users icon-primary-blue"></i> Farmer Community</h1>
+                    <p>Share your experiences and learn from other farmers</p>
+                </div>
+
+                <div class="community-layout">
+                    <div class="community-main-content">
+                        <button class="btn btn-create-post"><i class="fas fa-plus-circle"></i> Create New Post</button>
+
+                        <div class="post-card card">
+                            <div class="post-header">
+                                <div class="post-avatar-info">
+                                    <span class="avatar bg-rk">RK</span>
+                                    <div>
+                                        <div class="post-author-name">Ramesh Kumar</div>
+                                        <div class="post-meta">
+                                            <span>Piprih</span>
+                                            <span>• 2 hours ago</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <i class="fas fa-ellipsis-h post-options"></i>
+                            </div>
+                            <div class="post-content">
+                                <p>Great harvest harvest this year! Got 45 quintals per hectare using the new Hybrid variety. Thanks to SmartFarm for the right crop recommendations!</p>
+                                <img src="https://via.placeholder.com/600x300/8BC34A/ffffff?text=Wheat+Field" alt="Wheat field post">
+                            </div>
+                            <div class="post-actions">
+                                <div class="post-stats">
+                                    <span>34 Likes</span>
+                                    <span>8 comments</span>
+                                </div>
+                                <div class="post-buttons">
+                                    <button><i class="fas fa-thumbs-up"></i> Like</button>
+                                    <button><i class="fas fa-comment"></i> Comment</button>
+                                    <button><i class="fas fa-share"></i> Share</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="post-card card">
+                            <div class="post-header">
+                                <div class="post-avatar-info">
+                                    <span class="avatar bg-sy">SY</span>
+                                    <div>
+                                        <div class="post-author-name">Suresh Yadav</div>
+                                        <div class="post-meta">
+                                            <span>Ranigwan</span>
+                                            <span>• 5 hours ago</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <i class="fas fa-ellipsis-h post-options"></i>
+                            </div>
+                            <div class="post-content">
+                                <p>Looking for advice on controlling aphids in mustard crop. Has anyone tried organic methods?</p>
+                            </div>
+                            <div class="post-actions">
+                                <div class="post-stats">
+                                    <span>12 Likes</span>
+                                    <span>33 comments</span>
+                                </div>
+                                <div class="post-buttons">
+                                    <button><i class="fas fa-thumbs-up"></i> Like</button>
+                                    <button><i class="fas fa-comment"></i> Comment</button>
+                                    <button><i class="fas fa-share"></i> Share</button>
+                                </div>
+                            </div>
+                        </div>
+
+                         <div class="post-card card">
+                            <div class="post-header">
+                                <div class="post-avatar-info">
+                                    <span class="avatar bg-ms">MS</span>
+                                    <div>
+                                        <div class="post-author-name">Mohan Singh</div>
+                                        <div class="post-meta">
+                                            <span>Kareli</span>
+                                            <span>• 1 day ago</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <i class="fas fa-ellipsis-h post-options"></i>
+                            </div>
+                            <div class="post-content">
+                                <p>Installed drip irrigation system last month. Water consumption reduced by 40%! Highly recommend to all farmers.</p>
+                                <img src="https://via.placeholder.com/600x300/A1887F/ffffff?text=Drip+Irrigation+Coffee" alt="Drip irrigation post">
+                            </div>
+                            <div class="post-actions">
+                                <div class="post-stats">
+                                    <span>45 Likes</span>
+                                    <span>17 comments</span>
+                                </div>
+                                <div class="post-buttons">
+                                    <button><i class="fas fa-thumbs-up"></i> Like</button>
+                                    <button><i class="fas fa-comment"></i> Comment</button>
+                                    <button><i class="fas fa-share"></i> Share</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="post-card card">
+                            <div class="post-header">
+                                <div class="post-avatar-info">
+                                    <span class="avatar bg-rp">RP</span>
+                                    <div>
+                                        <div class="post-author-name">Rajesh Patel</div>
+                                        <div class="post-meta">
+                                            <span>Gadarwara</span>
+                                            <span>• 2 days ago</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <i class="fas fa-ellipsis-h post-options"></i>
+                            </div>
+                            <div class="post-content">
+                                <p>Tomato prices reached ₹80/kg in the local market today! Good time to sell.</p>
+                                <img src="https://via.placeholder.com/600x300/FF7043/ffffff?text=Tomato+Plants" alt="Tomato plants post">
+                            </div>
+                            <div class="post-actions">
+                                <div class="post-stats">
+                                    <span>21 Likes</span>
+                                    <span>6 comments</span>
+                                </div>
+                                <div class="post-buttons">
+                                    <button><i class="fas fa-thumbs-up"></i> Like</button>
+                                    <button><i class="fas fa-comment"></i> Comment</button>
+                                    <button><i class="fas fa-share"></i> Share</button>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="community-sidebar">
+                        <div class="card active-farmers-card">
+                            <h4><i class="fas fa-users icon-green"></i> Active Farmers</h4>
+                            <ul>
+                                <li><span class="avatar bg-rr">RR</span> Ramesh, Rameshwar <span class="status-dot online"></span></li>
+                                <li><span class="avatar bg-sy-sm">SY</span> Suresh Yadav <span class="status-dot online"></span></li>
+                                <li><span class="avatar bg-ms-sm">MS</span> Mohan Singh <span class="status-dot online"></span></li>
+                                <li><span class="avatar bg-rp-sm">RP</span> Rajesh Patel <span class="status-dot offline"></span></li>
+                                <li><span class="avatar bg-dv">DV</span> Dinesh Veema <span class="status-dot online"></span></li>
+                                <li><span class="avatar bg-pr">PR</span> Pratham <span class="status-dot online"></span></li>
+                            </ul>
+                        </div>
+
+                        <div class="card community-stats-card">
+                            <h4><i class="fas fa-chart-bar icon-green"></i> Community Stats</h4>
+                            <div class="stat-item">
+                                <div class="stat-value">1,247</div>
+                                <div class="stat-label">Total Farmers</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">3,542</div>
+                                <div class="stat-label">Total Posts</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">156</div>
+                                <div class="stat-label">Posts Today</div>
+                            </div>
+                        </div>
+
+                        <div class="card trending-topics-card">
+                            <h4><i class="fas fa-fire icon-orange"></i> Trending Topics</h4>
+                            <ul>
+                                <li>#WheatHarvesting <span>8 posts</span></li>
+                                <li>#DripIrrigation <span>12 posts</span></li>
+                                <li>#OrganicFarming <span>15 posts</span></li>
+                                <li>#MarketPrices <span>20 posts</span></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="schemes" class="page-content" style="display: none;">
+                <div class="page-title-header">
+                    <h1><i class="fas fa-hand-holding-usd icon-green"></i> Government Schemes</h1>
+                    <p>Government schemes and subsidies for farmers</p>
+                </div>
+
+                <div class="schemes-search-filter">
+                    <div class="search-bar">
+                        <i class="fas fa-search"></i>
+                        <input type="text" placeholder="Search schemes...">
+                    </div>
+                    <div class="filter-tabs">
+                        <button class="filter-tab active">All Schemes</button>
+                        <button class="filter-tab">Subsidies</button>
+                        <button class="filter-tab">Credit</button>
+                        <button class="filter-tab">Insurance</button>
+                        <button class="filter-tab">Equipment</button>
+                        <button class="filter-tab">Irrigation</button>
+                        <button class="filter-tab">Energy</button>
+                    </div>
+                </div>
+
+                <div class="scheme-grid">
+                    <div class="scheme-card card">
+                        <div class="scheme-header">
+                            <i class="fas fa-rupee-sign icon-green"></i>
+                            <h3>PM-KISAN</h3>
+                            <span class="scheme-status active">Active</span>
+                        </div>
+                        <p class="scheme-subtitle">Pradhan Mantri Kisan Samman Nidhi</p>
+                        <p class="scheme-description">Direct income support of ₹6,000 per year to all farmer families.</p>
+                        <div class="scheme-info-row">
+                            <span class="info-label">Benefit Amount</span>
+                            <span class="info-value">₹6,000/year</span>
+                        </div>
+                        <div class="scheme-info-row">
+                            <span class="info-label">Eligibility</span>
+                            <span class="info-value">All landholding farmers</span>
+                        </div>
+                        <div class="scheme-actions">
+                            <button class="btn btn-apply"><i class="fas fa-check-circle"></i> Apply Now</button>
+                            <button class="btn btn-view-details"><i class="fas fa-info-circle"></i> View Details</button>
+                        </div>
+                    </div>
+
+                    <div class="scheme-card card">
+                        <div class="scheme-header">
+                            <i class="fas fa-credit-card icon-green"></i>
+                            <h3>Kisan Credit Card</h3>
+                            <span class="scheme-status active">Active</span>
+                        </div>
+                        <p class="scheme-subtitle">Kisan Credit Card Scheme</p>
+                        <p class="scheme-description">Short term credit at 4% interest for agricultural needs.</p>
+                        <div class="scheme-info-row">
+                            <span class="info-label">Benefit Amount</span>
+                            <span class="info-value">Up to ₹3 lakh</span>
+                        </div>
+                        <div class="scheme-info-row">
+                            <span class="info-label">Eligibility</span>
+                            <span class="info-value">Farmers and sharecroppers</span>
+                        </div>
+                        <div class="scheme-actions">
+                            <button class="btn btn-apply"><i class="fas fa-check-circle"></i> Apply Now</button>
+                            <button class="btn btn-view-details"><i class="fas fa-info-circle"></i> View Details</button>
+                        </div>
+                    </div>
+
+                    <div class="scheme-card card">
+                        <div class="scheme-header">
+                            <i class="fas fa-umbrella-alt icon-green"></i>
+                            <h3>PMFBY</h3>
+                            <span class="scheme-status active">Active</span>
+                        </div>
+                        <p class="scheme-subtitle">Pradhan Mantri Fasal Bima Yojana</p>
+                        <p class="scheme-description">Crop Insurance against natural calamities with minimal premium.</p>
+                        <div class="scheme-info-row">
+                            <span class="info-label">Benefit Amount</span>
+                            <span class="info-value">2% premium for Kharif</span>
+                        </div>
+                        <div class="scheme-info-row">
+                            <span class="info-label">Eligibility</span>
+                            <span class="info-value">All farmers growing notified crops</span>
+                        </div>
+                        <div class="scheme-actions">
+                            <button class="btn btn-apply"><i class="fas fa-check-circle"></i> Apply Now</button>
+                            <button class="btn btn-view-details"><i class="fas fa-info-circle"></i> View Details</button>
+                        </div>
+                    </div>
+
+                     <div class="scheme-card card">
+                        <div class="scheme-header">
+                            <i class="fas fa-solar-panel icon-green"></i>
+                            <h3>PM Kusum</h3>
+                            <span class="scheme-status active">Active</span>
+                        </div>
+                        <p class="scheme-subtitle">PM Kisan Urja Suraksha evam Utthaan Mahabhiyan</p>
+                        <p class="scheme-description">90% subsidy on solar pumps and grid-connected solar power plants</p>
+                        <div class="scheme-info-row">
+                            <span class="info-label">Benefit Amount</span>
+                            <span class="info-value">90% subsidy</span>
+                        </div>
+                        <div class="scheme-info-row">
+                            <span class="info-label">Eligibility</span>
+                            <span class="info-value">Individual farmers and cooperatives</span>
+                        </div>
+                        <div class="scheme-actions">
+                            <button class="btn btn-apply"><i class="fas fa-check-circle"></i> Apply Now</button>
+                            <button class="btn btn-view-details"><i class="fas fa-info-circle"></i> View Details</button>
+                        </div>
+                    </div>
+
+                    <div class="scheme-card card">
+                        <div class="scheme-header">
+                            <i class="fas fa-tractor icon-green"></i>
+                            <h3>SMAM</h3>
+                            <span class="scheme-status active">Active</span>
+                        </div>
+                        <p class="scheme-subtitle">Sub Mission on Agricultural Mechanization</p>
+                        <p class="scheme-description">40-50% subsidy on farm equipment and machinery</p>
+                        <div class="scheme-info-row">
+                            <span class="info-label">Benefit Amount</span>
+                            <span class="info-value">40-50% subsidy</span>
+                        </div>
+                        <div class="scheme-info-row">
+                            <span class="info-label">Eligibility</span>
+                            <span class="info-value">Small and marginal farmers</span>
+                        </div>
+                        <div class="scheme-actions">
+                            <button class="btn btn-apply"><i class="fas fa-check-circle"></i> Apply Now</button>
+                            <button class="btn btn-view-details"><i class="fas fa-info-circle"></i> View Details</button>
+                        </div>
+                    </div>
+
+                    <div class="scheme-card card">
+                        <div class="scheme-header">
+                            <i class="fas fa-tint icon-green"></i>
+                            <h3>PMKSY</h3>
+                            <span class="scheme-status active">Active</span>
+                        </div>
+                        <p class="scheme-subtitle">Pradhan Mantri Krishi Sinchayee Yojana</p>
+                        <p class="scheme-description">Subsidy for drip and sprinkler irrigation systems</p>
+                        <div class="scheme-info-row">
+                            <span class="info-label">Benefit Amount</span>
+                            <span class="info-value">55-90% subsidy</span>
+                        </div>
+                        <div class="scheme-info-row">
+                            <span class="info-label">Eligibility</span>
+                            <span class="info-value">All categories of farmers</span>
+                        </div>
+                        <div class="scheme-actions">
+                            <button class="btn btn-apply"><i class="fas fa-check-circle"></i> Apply Now</button>
+                            <button class="btn btn-view-details"><i class="fas fa-info-circle"></i> View Details</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="need-assistance-card card">
+                    <div class="assistance-icon">
+                        <i class="fas fa-question-circle"></i>
+                    </div>
+                    <div class="assistance-content">
+                        <h4>Need Assistance?</h4>
+                        <p>Contact Kisan Call Center: 1800-180-1551 (Toll Free)</p>
+                        <button class="btn btn-call-now"><i class="fas fa-phone"></i> Call Now</button>
+                    </div>
+                </div>
+            </section>
+
+            <section id="help" class="page-content" style="display: none;">
+                <div class="page-title-header">
+                    <h1><i class="fas fa-question-circle icon-dark-grey"></i> Help Center</h1>
+                    <p>We're here to help you</p>
+                </div>
+
+                <h2>Contact Us</h2>
+                <div class="contact-methods-grid">
+                    <div class="contact-card card">
+                        <i class="fas fa-headset icon-green"></i>
+                        <h3>Kisan Call Center</h3>
+                        <p>24/7 Toll free</p>
+                        <span class="contact-detail">1800-180-1551</span>
+                        <a href="tel:18001801551" class="btn btn-contact"><i class="fas fa-phone"></i> Call</a>
+                    </div>
+                    <div class="contact-card card">
+                        <i class="fas fa-envelope icon-blue"></i>
+                        <h3>Email Support</h3>
+                        <p>Response in 24 hours</p>
+                        <span class="contact-detail">support@smartfarm.gov.in</span>
+                        <a href="mailto:support@smartfarm.gov.in" class="btn btn-contact"><i class="fas fa-envelope"></i> Email</a>
+                    </div>
+                    <div class="contact-card card">
+                        <i class="fas fa-comments icon-orange"></i>
+                        <h3>Live Chat</h3>
+                        <p>Instant support</p>
+                        <span class="contact-detail">Available 9AM - 6PM</span>
+                        <button class="btn btn-contact"><i class="fas fa-comments"></i> Start Chat</button>
+                    </div>
+                </div>
+
+                <h2>Resources</h2>
+                <div class="resources-grid">
+                    <div class="resource-card card">
+                        <i class="fas fa-video icon-purple"></i>
+                        <div class="resource-text">
+                            <h3>Video Tutorials</h3>
+                            <p>Step-by-step farming guides</p>
+                        </div>
+                        <i class="fas fa-chevron-right"></i>
+                    </div>
+                     <div class="resource-card card">
+                        <i class="fas fa-book icon-orange"></i>
+                        <div class="resource-text">
+                            <h3>User Manual</h3>
+                            <p>Download our complete guide</p>
+                        </div>
+                        <i class="fas fa-chevron-right"></i>
+                    </div>
+                     <div class="resource-card card">
+                        <i class="fas fa-file-alt icon-blue"></i>
+                        <div class="resource-text">
+                            <h3>FAQ Document</h3>
+                            <p>Common questions answered</p>
+                        </div>
+                        <i class="fas fa-chevron-right"></i>
+                    </div>
+                </div>
+
+                <h2>Frequently Asked Questions</h2>
+                <div class="faq-accordion">
+                    <div class="faq-item card">
+                        <div class="faq-question">
+                            <i class="fas fa-plus-circle icon-green"></i>
+                            <h3>How do I get my soil tested?</h3>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Visit your nearest Soil Testing Laboratory or contact Krishi Vigyan Kendra (KVK). SmartFarm can help you locate the nearest facility.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item card">
+                        <div class="faq-question">
+                            <i class="fas fa-plus-circle icon-green"></i>
+                            <h3>When should I apply fertilizer?</h3>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Fertilizer timing depends on your crop and growth stage. Use our Fertilizer Calculator for personalized recommendations based on your crop and soil type.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item card">
+                        <div class="faq-question">
+                            <i class="fas fa-plus-circle icon-green"></i>
+                            <h3>How can I apply for PM-KISAN?</h3>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Visit pmkisan.gov.in or contact your local agriculture office. You'll need Aadhaar, bank account details, and land documents.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item card">
+                        <div class="faq-question">
+                            <i class="fas fa-plus-circle icon-green"></i>
+                            <h3>What to do if pests attack my crop?</h3>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Check our Disease Alerts section for active pest warnings. Use our AI Chat or Voice Consultation for immediate pest identification and treatment recommendations.</p>
+                        </div>
+                    </div>
+                     <div class="faq-item card">
+                        <div class="faq-question">
+                            <i class="fas fa-plus-circle icon-green"></i>
+                            <h3>How accurate is the weather forecast?</h3>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Our weather data comes from IMD (India Meteorological Department) and is updated every 3 hours. 7-day forecasts are 85-90% accurate.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <h2>Submit a Query</h2>
+                <div class="submit-query-card card">
+                    <div class="form-group">
+                        <label for="query-subject">Subject</label>
+                        <input type="text" id="query-subject" placeholder="Enter subject">
+                    </div>
+                    <div class="form-group">
+                        <label for="query-description">Your Query</label>
+                        <textarea id="query-description" rows="5" placeholder="Describe your query in detail..."></textarea>
+                    </div>
+                    <button class="btn btn-submit-query"><i class="fas fa-paper-plane"></i> Submit</button>
+                </div>
+
+                <div class="quick-links-version-card card">
+                    <div class="quick-links-section">
+                        <h4>Quick Links</h4>
+                        <ul>
+                            <li><i class="fas fa-chevron-right"></i> <a href="#">Getting Started Guide</a></li>
+                            <li><i class="fas fa-chevron-right"></i> <a href="#">Feature Overview</a></li>
+                            <li><i class="fas fa-chevron-right"></i> <a href="#">Privacy Policy</a></li>
+                            <li><i class="fas fa-chevron-right"></i> <a href="#">Terms of Service</a></li>
+                        </ul>
+                    </div>
+                    <div class="version-info-section">
+                        <h4>SmartFarm v2.0</h4>
+                        <p>Last updated: October 2025</p>
+                    </div>
+                </div>
+            </section>
+            
+        </main>
+    </div>
+
+    <!-- Government Scheme Details Modal -->
+    <div id="schemeModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="schemeModalTitle">Scheme Title</h2>
+                <span class="close-modal">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="scheme-details">
+                    <div class="scheme-basic-info">
+                        <div class="scheme-icon"><i class="fas fa-info-circle"></i></div>
+                        <div class="scheme-summary">
+                            <p id="schemeSummary">Loading scheme details...</p>
+                            <div class="scheme-meta">
+                                <span class="badge" id="schemeStatus">Active</span>
+                                <span class="last-date"><i class="far fa-calendar-alt"></i> Last Date: <span id="schemeLastDate">31 Dec 2025</span></span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="scheme-sections">
+                        <div class="scheme-section">
+                            <h3><i class="fas fa-check-circle"></i> Benefits</h3>
+                            <ul id="schemeBenefits"></ul>
+                        </div>
+                        
+                        <div class="scheme-section">
+                            <h3><i class="fas fa-clipboard-check"></i> Eligibility Criteria</h3>
+                            <ul id="schemeEligibility"></ul>
+                        </div>
+                        
+                        <div class="scheme-section">
+                            <h3><i class="fas fa-file-alt"></i> Documents Required</h3>
+                            <ul id="schemeDocuments"></ul>
+                        </div>
+                        
+                        <div class="scheme-section">
+                            <h3><i class="fas fa-laptop-house"></i> How to Apply</h3>
+                            <ol id="schemeHowToApply"></ol>
+                        </div>
+                        
+                        <div class="scheme-section">
+                            <h3><i class="fas fa-link"></i> Important Links</h3>
+                            <div class="scheme-links" id="schemeLinks"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary" id="applyNowBtn">Apply Now</button>
+                <button class="btn btn-secondary close-modal-btn">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="dashboard.js"></script>
+</body>
+</html>
+
+

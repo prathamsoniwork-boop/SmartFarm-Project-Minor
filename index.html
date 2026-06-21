@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-key="title_home">SmartFarm - AI Farming Advisory</title>
+    <script>
+      (function() {
+        try {
+          var savedLang = localStorage.getItem('smartfarm_language');
+          if (savedLang === 'hi') {
+            document.documentElement.setAttribute('lang', 'hi');
+          } else {
+            document.documentElement.setAttribute('lang', 'en');
+          }
+        } catch (e) {
+          document.documentElement.setAttribute('lang', 'en');
+          console.warn('Could not apply saved language early:', e);
+        }
+      })();
+    </script>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body>
+    <div id="debug-otp-display" class="debug-otp-display"></div>
+
+    <header class="main-header">
+        <nav class="navbar container">
+            <a href="index.html" class="navbar-left">
+                <img src="logo.png" alt="SmartFarm Logo" class="logo-image">
+                <div class="logo-text">
+                    <span class="logo-title" data-key="smartfarm_title">SmartFarm</span>
+                </div>
+            </a>
+            <ul class="nav-links">
+                <li>
+                    <a href="#home">
+                        <span data-key="nav_home">Home</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#about">
+                        <span data-key="nav_about">About</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#features">
+                        <span data-key="nav_features">Features</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#contact">
+                        <span data-key="nav_support">Support</span>
+                    </a>
+                </li>
+            </ul>
+            <div class="navbar-right">
+    <button class="btn lang-switcher" data-key="lang_button">हिन्दी</button>
+    <a href="#" class="btn btn-primary js-open-modal" data-key="nav_get_started">Get Started</a>
+</div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero-section" id="home">
+            <h1 class="hero-title" data-key="hero_title">Smart Farming Advisory System</h1>
+            <p class="hero-subtitle" data-key="hero_subtitle">Empowering small and marginal farmers with AI-based real-time advisory</p>
+            <div class="hero-buttons">
+    <button class="btn btn-primary js-open-modal" data-key="hero_login">Login / Register</button>
+    <a href="#about" class="btn btn-secondary" data-key="hero_learn_more"><span>&#9658;</span> Learn More</a>
+</div>
+        </section>
+
+        <section class="stats-section">
+            <div class="container stats-grid">
+                <div class="stat-item">
+                    <h2 data-key="stat1_num">86%</h2>
+                    <p data-key="stat1_text">Small & Marginal Farmers</p>
+                </div>
+                <div class="stat-item">
+                    <h2 data-key="stat2_num">20-30%</h2>
+                    <p data-key="stat2_text">Yield Improvement</p>
+                </div>
+                <div class="stat-item">
+                    <h2 data-key="stat3_num">7+</h2>
+                    <p data-key="stat3_text">AI Features</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="cta-section">
+            <div class="container">
+    <h2 data-key="cta_title">Ready to Transform Your Farm?</h2>
+    <p data-key="cta_subtitle">Join thousands of farmers who are increasing their yield and income with smart technology</p>
+    <a href="#" class="btn btn-light js-open-modal" data-key="cta_join">Join Now</a>
+</div>
+        </section>
+
+        <!-- About Section (merged from about.html) -->
+        <section class="page-section" id="about">
+            <div class="container">
+                <div class="page-header">
+                    <h1 data-key="about_title_needed">Why Smart Farming is Needed</h1>
+                </div>
+                <div class="about-grid">
+                    <img src="Images/About.jpg" alt="An experienced farmer">
+                    <div class="info-list">
+                        <div class="info-item">
+                            <i class="fas fa-check-circle"></i>
+                            <div>
+                                <p data-key="about_info_guesswork">Farmers rely on guesswork and local shopkeepers for advice</p>
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <i class="fas fa-check-circle"></i>
+                            <div>
+                                <p data-key="about_info_science">Lack of scientific advice based on soil, weather, and crop history</p>
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <i class="fas fa-check-circle"></i>
+                            <div>
+                                <p data-key="about_info_overuse">Overuse of fertilizers and pesticides</p>
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <i class="fas fa-check-circle"></i>
+                            <div>
+                                <p data-key="about_info_low_yield">Low yield and high cost of inputs</p>
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <i class="fas fa-check-circle"></i>
+                            <div>
+                                <p data-key="about_info_barriers">Digital literacy and language barriers</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="page-section" style="background-color: var(--light-grey);">
+            <div class="container">
+                <div class="page-header">
+                    <h2 data-key="about_title_solution">How This Solution Helps Farmers</h2>
+                </div>
+                <div class="solution-grid">
+                    <div class="solution-card">
+                        <i class="fas fa-arrow-trend-up icon-green"></i>
+                        <p data-key="about_solution_productivity">Increase Productivity</p>
+                    </div>
+                    <div class="solution-card">
+                        <i class="fas fa-dollar-sign icon-blue"></i>
+                        <p data-key="about_solution_cost">Reduce Cost</p>
+                    </div>
+                    <div class="solution-card">
+                        <i class="fas fa-chart-simple icon-purple"></i>
+                        <p data-key="about_solution_income">Improve Income</p>
+                    </div>
+                    <div class="solution-card">
+                        <i class="fas fa-seedling icon-teal"></i>
+                        <p data-key="about_solution_sustainable">Sustainable Farming</p>
+                    </div>
+                    <div class="solution-card">
+                        <i class="fas fa-shield-halved icon-orange"></i>
+                        <p data-key="about_solution_security">Food Security</p>
+                    </div>
+                </div>
+                <div class="page-nav">
+                    <a href="#home" class="btn lang-switcher" data-key="about_back_home">Back: Home</a>
+                    <a href="#features" class="btn btn-primary" data-key="about_next_features">Next: Features</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section (merged from features.html) -->
+        <section class="page-section" id="features">
+            <div class="container">
+                <div class="page-header">
+                    <h1 data-key="features_title">AI-Based Features</h1>
+                </div>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <i class="fas fa-comments icon-blue"></i>
+                        <h3 data-key="feature_multilingual_title">Multilingual AI Chatbot</h3>
+                        <p class="feature-description" data-key="feature_multilingual_desc">Get instant answers in your local language</p>
+                        <a href="#" class="try-now-link js-open-modal" data-key="feature_try_now">Try Now</a>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fas fa-vial-circle-check icon-orange"></i>
+                        <h3 data-key="feature_soil_title">Soil & Fertilizer Advice</h3>
+                        <p class="feature-description" data-key="feature_soil_desc">Scientific recommendations for your soil type</p>
+                        <a href="#" class="try-now-link js-open-modal" data-key="feature_try_now">Try Now</a>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fas fa-cloud-sun icon-teal"></i>
+                        <h3 data-key="feature_weather_title">Weather Alerts</h3>
+                        <p class="feature-description" data-key="feature_weather_desc">Real time weather updates and forecasts</p>
+                        <a href="#" class="try-now-link js-open-modal" data-key="feature_try_now">Try Now</a>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fas fa-camera-retro icon-red"></i>
+                        <h3 data-key="feature_pest_title">Pest Detection</h3>
+                        <p class="feature-description" data-key="feature_pest_desc">Upload images to identify crop diseases</p>
+                        <a href="#" class="try-now-link js-open-modal" data-key="feature_try_now">Try Now</a>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fas fa-money-bill-trend-up icon-green"></i>
+                        <h3 data-key="feature_market_title">Market Price Tracking</h3>
+                        <p class="feature-description" data-key="feature_market_desc">Latest crop prices from nearby markets</p>
+                        <a href="#" class="try-now-link js-open-modal" data-key="feature_try_now">Try Now</a>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fas fa-microphone icon-purple"></i>
+                        <h3 data-key="feature_voice_title">Voice Support</h3>
+                        <p class="feature-description" data-key="feature_voice_desc">Speak your queries for easier interaction</p>
+                        <a href="#" class="try-now-link js-open-modal" data-key="feature_try_now">Try Now</a>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fas fa-comment-dots icon-blue"></i>
+                        <h3 data-key="feature_feedback_title">Feedback & Learning</h3>
+                        <p class="feature-description" data-key="feature_feedback_desc">System learns from farmer feedback</p>
+                        <a href="#" class="try-now-link js-open-modal" data-key="feature_try_now">Try Now</a>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fas fa-lightbulb icon-green"></i>
+                        <h3 data-key="feature_reco_title">Smart Recommendations</h3>
+                        <p class="feature-description" data-key="feature_reco_desc">Personalized advice based on your farm data</p>
+                        <a href="#" class="try-now-link js-open-modal" data-key="feature_try_now">Try Now</a>
+                    </div>
+                </div>
+                <div class="page-nav">
+                    <a href="#about" class="btn lang-switcher" data-key="features_back_about">Back: About</a>
+                    <a href="#contact" class="btn btn-primary" data-key="features_next_contact">Next: Contact</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section (merged from contact.html) -->
+        <section class="page-section" id="contact" style="background-color: #f8f9fa;">
+            <div class="container">
+                <div class="page-header">
+                    <h1 data-key="contact_title_main">Get in Touch</h1>
+                </div>
+                <div class="contact-grid">
+                    <div class="contact-form-card">
+                        <h3 data-key="contact_send_message_title">Send Us a Message</h3>
+                        <form>
+                            <div class="form-group">
+                                <label for="name" data-key="contact_label_name">Name</label>
+                                <input type="text" id="name" placeholder="your name..." data-key="contact_form_name_placeholder">
+                            </div>
+                            <div class="form-group">
+                                <label for="email" data-key="contact_label_email">Email</label>
+                                <input type="email" id="email" placeholder="your.mail@example.com" data-key="contact_form_email_placeholder">
+                            </div>
+                            <div class="form-group">
+                                <label for="message" data-key="contact_label_message">Message</label>
+                                <textarea id="message" rows="5" placeholder="write your message here..." data-key="contact_form_message_placeholder"></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary full-width" data-key="contact_button_submit">Submit</button>
+                        </form>
+                    </div>
+                    <div class="contact-info-card">
+                        <div class="info-block">
+                            <h3 data-key="contact_info_title">Contact Information</h3>
+                            <p><i class="fas fa-envelope"></i> <strong data-key="contact_email_label">Email:</strong> info@smartfarm.in</p>
+                            <p><i class="fas fa-phone"></i> <strong data-key="contact_phone_label">Phone:</strong> +91 98765 43210</p>
+                            <p><i class="fas fa-map-marker-alt"></i> <strong data-key="contact_address_label">Address:</strong> <span data-key="contact_address_location">New Delhi, India</span></p>
+                        </div>
+                        <div class="info-block">
+                            <h4 data-key="office_hours_title">Office Hours</h4>
+                            <div class="office-hours">
+                                <div class="hours-item">
+                                    <span class="day" data-key="office_hours_mf">Monday - Friday:</span>
+                                    <span class="time">9:00 AM - 5:00 PM</span>
+                                </div>
+                                <div class="hours-item">
+                                    <span class="day" data-key="office_hours_sat">Saturday:</span>
+                                    <span class="time">9:00 AM - 1:00 PM</span>
+                                </div>
+                                <div class="hours-item">
+                                    <span class="day" data-key="office_hours_sun">Sunday:</span>
+                                    <span class="time" data-key="office_hours_closed">Closed</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="page-section" style="background-color: #f8f9fa;">
+            <div class="container">
+                <div class="page-header">
+                    <h2 data-key="partners_title">Our Partners</h2>
+                </div>
+                <div class="partners-grid">
+                    <div class="partner-card">
+                        <i class="fas fa-check-circle"></i>
+                        <p data-key="partner_min_agri">Ministry of Agriculture</p>
+                    </div>
+                    <div class="partner-card">
+                        <i class="fas fa-check-circle"></i>
+                        <p data-key="partner_nabard">NABARD</p>
+                    </div>
+                    <div class="partner-card">
+                        <i class="fas fa-check-circle"></i>
+                        <p data-key="partner_agri_univ">Agricultural Universities</p>
+                    </div>
+                    <div class="partner-card">
+                        <i class="fas fa-check-circle"></i>
+                        <p data-key="partner_ngo">NGO Partners</p>
+                    </div>
+                </div>
+                <div class="support-image-container">
+                    <img src="Images/Support.jpg" alt="Farmer with a drone in a field">
+                </div>
+                <div class="page-nav">
+                    <a href="#home" class="btn btn-primary" data-key="contact_back_home">Back to Home</a>
+                </div>
+            </div>
+        </section>
+
+        </main>
+
+    <div id="loginRegisterModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <span class="close-button">&times;</span>
+                <div class="modal-title-logo">
+                    <i class="fas fa-seedling"></i>
+                    <h3 data-key="modal_title">Smart Farming Advisory</h3>
+                </div>
+                <p data-key="modal_subtitle">Intelligent Farming Assistant for Small & Marginal Farmers</p>
+            </div>
+            <div class="modal-tabs">
+                <button class="tab-button active" data-tab="login" data-key="tab_login">Login</button>
+                <button class="tab-button" data-tab="register" data-key="tab_register">Register</button>
+            </div>
+
+            <div class="modal-body">
+                <div id="loginTabContent" class="tab-content active">
+                    <form class="login-form" novalidate>
+                        <div class="login-options">
+    <label class="login-option active" data-option="password">
+        <input type="radio" name="login_type" value="password" checked>
+        <i class="fas fa-lock"></i> <span data-key="login_password">Password</span>
+    </label>
+    <label class="login-option" data-option="otp">
+        <input type="radio" name="login_type" value="otp">
+        <i class="fas fa-mobile-alt"></i> <span data-key="login_otp">OTP</span>
+    </label>
+</div>
+
+<div class="form-group">
+    <input type="text" placeholder="Mobile Number / +91XXXXXXXXXX" required data-key="login_mobile_placeholder">
+    <span class="inline-error" style="display: none;">
+        <i class="fas fa-exclamation-triangle"></i>
+        <span class="error-text"></span>
+    </span>
+    </div>
+
+<div class="form-group password-field">
+    <input type="password" placeholder="Password" required data-key="login_password_placeholder">
+</div>
+
+<div class="form-group otp-field">
+    <input type="text" placeholder="Enter OTP" data-key="login_otp_placeholder">
+    <button type="button" class="btn small-btn" data-key="login_send_otp">Send OTP</button>
+</div>
+                        
+                        <button type="submit" class="btn btn-primary full-width" data-key="login_button">Login</button>
+                        <p class="modal-footer-text" data-key="login_footer">Only registered users can login.</p>
+                    </form>
+                </div>
+
+                <div id="registerTabContent" class="tab-content">
+                    <form class="register-form" novalidate>
+                        <div class="form-row">
+                            <div class="form-group half-width">
+                                <input type="text" name="fullname" placeholder="Full Name *" required data-key="register_fullname_placeholder">
+                                <span class="inline-error" style="display: none;">
+                                    <i class="fas fa-exclamation-triangle"></i>
+                                    <span class="error-text">Please fill in this field.</span>
+                                </span>
+                            </div>
+                            <div class="form-group half-width">
+                                <input type="text" name="mobile" placeholder="Mobile Number *" required data-key="register_mobile_placeholder">
+                                <span class="inline-error" style="display: none;">
+                                    <i class="fas fa-exclamation-triangle"></i>
+                                    <span class="error-text">Please fill in this field.</span>
+                                </span>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group half-width">
+                                <label data-key="register_state_label">State *</label>
+                                <div class="custom-dropdown" id="state-dropdown">
+                                    <button type="button" class="dropdown-button" data-key="register_select_state">Select State</button>
+                                    <div class="dropdown-list">
+                                        <input type="text" class="dropdown-search" placeholder="Search for a state...">
+                                        <ul class="dropdown-options"></ul>
+                                    </div>
+                                </div>
+                                <span class="inline-error" style="display: none;">
+                                    <i class="fas fa-exclamation-triangle"></i>
+                                    <span class="error-text">Please select a state.</span>
+                                </span>
+                            </div>
+                            <div class="form-group half-width">
+                                <label data-key="register_district_label">District *</label>
+                                <div class="custom-dropdown disabled" id="district-dropdown">
+                                    <button type="button" class="dropdown-button" data-key="register_select_district">Select District</button>
+                                    <div class="dropdown-list">
+                                        <input type="text" class="dropdown-search" placeholder="Search...">
+                                        <ul class="dropdown-options"></ul>
+                                    </div>
+                                </div>
+                                <span class="inline-error" style="display: none;">
+                                    <i class="fas fa-exclamation-triangle"></i>
+                                    <span class="error-text">Please select a district.</span>
+                                </span>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group half-width">
+                                <label data-key="register_city_label">City *</label>
+                                <div class="custom-dropdown disabled" id="city-dropdown">
+                                    <button type="button" class="dropdown-button" data-key="register_select_city">Select City</button>
+                                    <div class="dropdown-list">
+                                        <input type="text" class="dropdown-search" placeholder="Search...">
+                                        <ul class="dropdown-options"></ul>
+                                    </div>
+                                </div>
+                                <span class="inline-error" style="display: none;">
+                                    <i class="fas fa-exclamation-triangle"></i>
+                                    <span class="error-text">Please select a city.</span>
+                                </span>
+                            </div>
+                            <div class="form-group half-width">
+                                <label for="land-area" data-key="register_land_label">Land Area (acres) *</label>
+                                <input type="number" id="land-area" placeholder="Land Area (acres) *" name="land_area" required data-key="register_land_placeholder">
+                                <span class="inline-error" style="display: none;">
+                                    <i class="fas fa-exclamation-triangle"></i>
+                                    <span class="error-text">Please fill in this field.</span>
+                                </span>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label data-key="register_language_label">Language Preference *</label>
+                                <div class="radio-group">
+                                    <label><input type="radio" name="language_pref" value="english" checked> English</label>
+                                    <label><input type="radio" name="language_pref" value="hindi"> हिन्दी</label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label data-key="register_crops_label">Primary Crops (Select up to 8)</label>
+                            <div class="crop-selector">
+                                <div class="crop-search-wrapper">
+                                    <i class="fas fa-search"></i>
+                                    <input type="text" id="cropSearchInput" placeholder="Search for a crop..." data-key="register_crop_search_placeholder">
+                                </div>
+                                <div class="selected-crops-display" id="selectedCropsDisplay">
+                                    </div>
+                                <div class="scrollable-crop-list">
+    <div class="crop-category" data-key="cat_food_grains">Food grains</div>
+    <label class="crop-item"><input type="checkbox" value="Rice"><img src="Images/Food Grains/rice.jpg" alt="Rice"> Rice</label>
+    <label class="crop-item"><input type="checkbox" value="Wheat"><img src="Images/Food Grains/wheat.jpg" alt="Wheat"> Wheat</label>
+    <label class="crop-item"><input type="checkbox" value="Maize"><img src="Images/Food Grains/maize.jpg" alt="Maize"> Maize</label>
+    <label class="crop-item"><input type="checkbox" value="Millets"><img src="Images/Food Grains/Millet.jpg" alt="Millets"> Millets</label>
+    <label class="crop-item"><input type="checkbox" value="Pulses"><img src="Images/Food Grains/pulses.jpg" alt="Pulses"> Pulses</label>
+
+    <div class="crop-category" data-key="cat_commercial_crops">Commercial crops</div>
+    <label class="crop-item"><input type="checkbox" value="Sugarcane"><img src="Images/Commercial Crops/sugarcane.jpg" alt="Sugarcane"> Sugarcane</label>
+    <label class="crop-item"><input type="checkbox" value="Cotton"><img src="Images/Commercial Crops/cotton.jpg" alt="Cotton"> Cotton</label>
+    <label class="crop-item"><input type="checkbox" value="Jute"><img src="Images/Commercial Crops/jute.jpg" alt="Jute"> Jute</label>
+    <label class="crop-item"><input type="checkbox" value="Oilseeds"><img src="Images/Commercial Crops/oilseeds.jpg" alt="Oilseeds"> Oilseeds</label>
+    <label class="crop-item"><input type="checkbox" value="Tobacco"><img src="Images/Commercial Crops/tobacco.jpg" alt="Tobacco"> Tobacco</label>
+
+    <div class="crop-category" data-key="cat_plantation_crops">Plantation crops</div>
+    <label class="crop-item"><input type="checkbox" value="Tea"><img src="Images/Plantation Crops/Tea.jpg" alt="Tea"> Tea</label>
+    <label class="crop-item"><input type="checkbox" value="Coffee"><img src="Images/Plantation Crops/Coffee.jpg" alt="Coffee"> Coffee</label>
+    <label class="crop-item"><input type="checkbox" value="Rubber"><img src="Images/Plantation Crops/Rubber.jpg" alt="Rubber"> Rubber</label>
+    <label class="crop-item"><input type="checkbox" value="Coconut"><img src="Images/Plantation Crops/Coconut.jpg" alt="Coconut"> Coconut</label>
+
+    <div class="crop-category" data-key="cat_horticulture_crops">Horticulture crops</div>
+    <label class="crop-item"><input type="checkbox" value="Fruits"><img src="Images/Horticulture Crops/Fruits.jpg" alt="Fruits"> Fruits</label>
+    <label class="crop-item"><input type="checkbox" value="Vegetables"><img src="Images/Horticulture Crops/Vegetables.jpg" alt="Vegetables"> Vegetables</label>
+    <label class="crop-item"><input type="checkbox" value="Spices"><img src="Images/Horticulture Crops/Spices.jpg" alt="Spices"> Spices</label>
+</div>
+                                <p class="selected-crops-count" data-key="register_crops_count">0/8 selected</p>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <input type="password" placeholder="Password *" required data-key="register_password_placeholder" name="password">
+                            <p class="password-hint" data-key="register_password_hint">Minimum 6 characters</p>
+                            <span class="inline-error" style="display: none;">
+                                <i class="fas fa-exclamation-triangle"></i>
+                                <span class="error-text">Please fill in this field.</span>
+                            </span>
+                        </div>
+                        <div class="form-group">
+                            <input type="password" placeholder="Confirm Password *" required data-key="register_confirm_password_placeholder" name="confirmPassword">
+                            <span class="inline-error" style="display: none;">
+                                <i class="fas fa-exclamation-triangle"></i>
+                                <span class="error-text">Please fill in this field.</span>
+                            </span>
+                        </div>
+
+                        <div class="form-group otp-verification-field" style="display: none;">
+                            <label for="reg-otp">Enter OTP (Mobile Verification) *</label>
+                            <div class="input-with-resend">
+                                <input type="text" id="reg-otp" placeholder="000000" required data-key="register_otp_placeholder">
+                                <button type="button" class="btn resend-otp-btn" data-key="resend_otp_button">Resend OTP</button>
+                            </div>
+                            <span class="inline-error" style="display: none;">
+                                <i class="fas fa-exclamation-triangle"></i>
+                                <span class="error-text">Please enter the OTP.</span>
+                            </span>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary full-width" data-key="register_send_otp">Send OTP</button>
+                        <p class="modal-footer-text" data-key="register_footer">After registration, you can login with your mobile and password.</p>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="main-footer">
+        <div class="container footer-grid">
+            <div class="footer-about">
+                <h4>SmartFarm</h4>
+                <p data-key="footer_about">Empowering rural India through AI and technology.</p>
+            </div>
+            <div class="footer-col">
+                <h4 data-key="footer_links_title">Quick Links</h4>
+                <ul class="footer-links">
+                    <li><a href="#home" data-key="nav_home">Home</a></li>
+                    <li><a href="#about" data-key="nav_about">About</a></li>
+                    <li><a href="#features" data-key="nav_features">Features</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4 data-key="footer_contact_title">Contact</h4>
+                <p>Email: info@smartfarm.in<br>Phone: +91 98765 43210<br>Address: New Delhi, India</p>
+            </div>
+            <div class="footer-col">
+                <h4 data-key="footer_follow_title">Follow Us</h4>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p data-key="footer_copy">&copy; 2025 SmartFarm. All rights reserved. | Made for Rural Empowerment</p>
+        </div>
+    </footer>
+
+    <script src="script.js" defer></script>
+    <div id="toast-container"></div>
+</body>
+</html>
